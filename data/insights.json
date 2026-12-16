@@ -1,0 +1,38 @@
+{
+  "_howTo": "Edit this file to add your own insights. Newest first is not required; the site sorts by date. stance can be: watch, bullish, bearish or neutral. tags can include crypto and/or stocks. Delete the sample items when you add real ones.",
+  "items": [
+    {
+      "id": "welcome",
+      "date": "2026-12-16",
+      "title": "How this feed works",
+      "body": "Each card here comes from data/insights.json in your repo. Add a new item, commit, and push to GitHub. Vercel rebuilds the site in about a minute and the new insight shows up here.",
+      "tags": ["crypto", "stocks"],
+      "symbols": [],
+      "stance": "neutral",
+      "author": "Setup",
+      "sample": true
+    },
+    {
+      "id": "sample-btc-weekly",
+      "date": "2026-12-15",
+      "title": "Sample: a weekly Bitcoin check-in",
+      "body": "This is an example of the format. Say what moved, why you think it moved, and what would change your mind. For example: price held above last week's low, so I'm watching to see if buyers step in again before adding to a position.",
+      "tags": ["crypto"],
+      "symbols": ["BTC"],
+      "stance": "watch",
+      "author": "Sample",
+      "sample": true
+    },
+    {
+      "id": "sample-stocks-earnings",
+      "date": "2026-12-14",
+      "title": "Sample: a note before a big earnings report",
+      "body": "Another example. Big tech often moves 5% or more on earnings day. A plain note like 'Nvidia reports next week, keeping position small until then' is more useful later than a price target.",
+      "tags": ["stocks"],
+      "symbols": ["NVDA"],
+      "stance": "neutral",
+      "author": "Sample",
+      "sample": true
+    }
+  ]
+}
