@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 
 const W = 720;
 const H = 260;
@@ -30,6 +30,7 @@ function fmtTime(t, withTime) {
 export default function LineChart({ points = [], tone = 'flat', label = 'Price', money = true, baseline = null }) {
   const svgRef = useRef(null);
   const [hover, setHover] = useState(null);
+  const gid = `g${useId().replace(/:/g, '')}`;
 
   const geo = useMemo(() => {
     if (points.length < 2) return null;
@@ -112,8 +113,14 @@ export default function LineChart({ points = [], tone = 'flat', label = 'Price',
         {baseline !== null && (
           <line x1={PAD.left} x2={W - PAD.right} y1={geo.sy(baseline)} y2={geo.sy(baseline)} className="baseline" />
         )}
-        <path d={geo.area} className="chart-area" />
-        <path d={geo.d} className="chart-line" />
+        <defs>
+          <linearGradient id={gid} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="currentColor" stopOpacity="0.32" />
+            <stop offset="1" stopColor="currentColor" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path key={`a${geo.d.length}${points[0].t}`} d={geo.area} className="chart-area" fill={`url(#${gid})`} />
+        <path key={`l${geo.d.length}${points[0].t}`} d={geo.d} className="chart-line" pathLength="1" />
         {hp && (
           <g>
             <line x1={geo.sx(hp.t)} x2={geo.sx(hp.t)} y1={PAD.top} y2={PAD.top + geo.ih} className="crosshair" />

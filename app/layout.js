@@ -1,3 +1,9 @@
+import '@fontsource/barlow/400.css';
+import '@fontsource/barlow/500.css';
+import '@fontsource/barlow/600.css';
+import '@fontsource/barlow-condensed/500.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
 import './globals.css';
 
 export const metadata = {
@@ -8,10 +14,7 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
-  themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0b1220' },
-    { media: '(prefers-color-scheme: light)', color: '#f6f7fb' },
-  ],
+  themeColor: '#000000',
 };
 
 export default function RootLayout({ children }) {

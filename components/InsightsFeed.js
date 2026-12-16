@@ -24,6 +24,11 @@ export default function InsightsFeed({ items = [] }) {
   return (
     <div>
       <div className="tabs" role="tablist" aria-label="Filter insights">
+        <span
+          className="tab-indicator"
+          aria-hidden="true"
+          style={{ transform: `translateX(${FILTERS.findIndex((f) => f.id === filter) * 100}%)` }}
+        />
         {FILTERS.map((f) => (
           <button
             key={f.id}
@@ -40,7 +45,7 @@ export default function InsightsFeed({ items = [] }) {
       {shown.length === 0 && <p className="muted">No insights here yet.</p>}
       <div className="insights">
         {shown.map((i) => (
-          <article key={i.id} className="panel insight">
+          <article key={i.id} className={`insight insight-${i.stance || 'neutral'}`}>
             <div className="insight-meta">
               <span className={`stance stance-${i.stance || 'neutral'}`}>{STANCE[i.stance] || STANCE.neutral}</span>
               <span className="muted small">{formatDate(i.date)}</span>

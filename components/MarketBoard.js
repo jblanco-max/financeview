@@ -34,7 +34,7 @@ function Card({ asset, selected, onSelect }) {
   return (
     <button
       type="button"
-      className={`card ${selected ? 'card-selected' : ''}`}
+      className={`card card-${t} ${selected ? 'card-selected' : ''}`}
       onClick={() => onSelect(asset.key)}
       aria-pressed={selected}
       aria-label={`${asset.name}, ${showPrice(asset)}. Show chart.`}
@@ -80,7 +80,7 @@ export default function MarketBoard({ crypto, indexes, stocks }) {
   return (
     <div className="board">
       {current && (
-        <div className="panel detail">
+        <div className={`detail detail-${tone(current.changeWeek ?? current.changeDay)}`} key={current.key}>
           <div className="detail-head">
             <div>
               <div className="detail-title">
