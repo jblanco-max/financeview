@@ -310,6 +310,18 @@ main { padding-top: 28px; padding-bottom: 48px; }
 .js-reveal .group.is-in .card:nth-child(n + 7) { animation-delay: 360ms; }
 @keyframes card-in { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
 
+/* Empty states */
+.empty { background: var(--surface); border-radius: 22px; padding: 34px 28px; display: grid; justify-items: center; text-align: center; gap: 10px; }
+.empty p { margin: 0; max-width: 56ch; }
+.empty-ring {
+  width: 56px; height: 56px; border-radius: 50%; margin-bottom: 4px;
+  background: conic-gradient(var(--sleep) 0 25%, var(--surface-2) 25% 100%);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 6px), #000 calc(100% - 5px));
+  filter: drop-shadow(0 0 6px var(--sleep));
+}
+.empty-ring-blue { background: conic-gradient(var(--strain) 0 25%, var(--surface-2) 25% 100%); filter: drop-shadow(0 0 6px var(--strain)); }
+
 /* App-style tab bar, phones only */
 .tabbar { display: none; }
 

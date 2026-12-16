@@ -18,6 +18,17 @@ function when(iso) {
 
 export default function TradeLog({ log }) {
   const s = log.stats;
+  if (log.rows.length === 0) {
+    return (
+      <div className="empty" data-reveal>
+        <div className="empty-ring" aria-hidden="true" />
+        <h3>No trades yet</h3>
+        <p className="muted">
+          When your bots start trading, each trade shows up here with its result and the reason it was taken. They add trades by writing to <code>data/trades.json</code>, and the stats and balance chart fill in on their own.
+        </p>
+      </div>
+    );
+  }
   return (
     <div className="tradelog">
       {log.isSample && (

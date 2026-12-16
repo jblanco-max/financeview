@@ -59,13 +59,21 @@ test('Finnhub quote', () => {
 });
 
 test('Sample trade log has wins and losses and a drawdown', () => {
-  const data = JSON.parse(readFileSync(new URL('../data/trades.json', import.meta.url)));
+  const data = JSON.parse(readFileSync(new URL('./fixtures/sample-trades.json', import.meta.url)));
   const log = analyzeTrades(data, { ETH: 3600 });
   assert.ok(log.stats.wins > 0 && log.stats.losses > 0);
   assert.ok(log.stats.maxDrawdown > 0);
   assert.equal(log.curve.length, log.stats.closedCount + 1);
   const open = log.rows.find((r) => r.status === 'open');
   assert.ok(Math.abs(open.pnl - ((3600 - 3500) * 0.5 - 1.7)) < 1e-9);
+});
+
+test('Empty trade log gives empty stats', () => {
+  const data = JSON.parse(readFileSync(new URL('../data/trades.json', import.meta.url)));
+  const log = analyzeTrades(data, {});
+  assert.equal(log.rows.length, 0);
+  assert.equal(log.stats.winRate, null);
+  assert.equal(log.isSample, false);
 });
 
 test('Short trade profit is computed the right way round', () => {

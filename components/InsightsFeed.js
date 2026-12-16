@@ -17,6 +17,18 @@ const STANCE = {
 };
 
 export default function InsightsFeed({ items = [] }) {
+  if (items.length === 0) {
+    return (
+      <div className="empty" data-reveal>
+        <div className="empty-ring empty-ring-blue" aria-hidden="true" />
+        <h3>No notes yet</h3>
+        <p className="muted">
+          Write down what you see in the market and why. Add a note to <code>data/insights.json</code>, push it to GitHub, and it appears here about a minute later.
+        </p>
+      </div>
+    );
+  }
+
   const [filter, setFilter] = useState('all');
   const sorted = [...items].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   const shown = filter === 'all' ? sorted : sorted.filter((i) => (i.tags || []).includes(filter));

@@ -9,7 +9,7 @@ A clean, readable dashboard for crypto and large US stocks, with your own insigh
 - **Market pulse**: short plain-English notes made automatically from price moves (biggest gainer, weakest, crypto vs stocks, assets near a high or low). They describe what happened, not what will happen.
 - **Markets**: live prices for Bitcoin, Ethereum and Solana, the S&P 500 and Nasdaq, and Apple, Microsoft, Nvidia, Amazon, Alphabet, Meta and Tesla. Each card shows the daily and weekly change and a small chart. Tap a card for a bigger chart.
 - **Insights**: your own notes, read from `data/insights.json`.
-- **Trade log**: every trade with wins, losses, the worst drop and the reason each trade was taken, read from `data/trades.json`. It starts with sample paper trades.
+- **Trade log**: every trade with wins, losses, the worst drop and the reason each trade was taken, read from `data/trades.json`. It starts empty until your bots add trades.
 - Works on phones and computers, and follows your device's dark or light mode.
 - The page refreshes itself every minute.
 
@@ -92,7 +92,7 @@ Open `data/insights.json` (on GitHub you can click the file, then the pencil ico
 
 - `stance` can be `watch`, `bullish`, `bearish` or `neutral`.
 - `tags` can include `crypto` and `stocks`; they power the filter tabs.
-- Remove the three sample items when you add your own.
+- The feed starts empty. Each note you add shows up after the next deploy.
 
 Commit the change and the site updates in about a minute.
 

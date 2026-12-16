@@ -111,7 +111,7 @@ export default async function Home() {
               suffix="%"
               term="winRate"
               label="Win rate"
-              caption={log.isSample ? 'Closed trades that made money (sample trades)' : 'Closed trades that made money'}
+              caption={winRate === null ? 'Fills in once your bots close trades' : log.isSample ? 'Closed trades that made money (sample trades)' : 'Closed trades that made money'}
               delay={360}
             />
           </div>
@@ -144,7 +144,7 @@ export default async function Home() {
         <section id="insights" className="section">
           <div data-reveal>
             <h2>Insights</h2>
-            <p className="muted section-sub">Your own notes on the market. Edit <code>data/insights.json</code> to add more.</p>
+            <p className="muted section-sub">Your own notes on the market.</p>
           </div>
           <InsightsFeed items={insights.items} />
         </section>
