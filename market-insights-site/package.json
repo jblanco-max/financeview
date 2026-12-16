@@ -1,0 +1,22 @@
+{
+  "name": "market-insights-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A clean market dashboard for crypto and large US stocks, with an insights feed and a paper trade log.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "demo": "DEMO_DATA=1 next dev",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "dependencies": {
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "engines": {
+    "node": ">=20.9"
+  }
+}
