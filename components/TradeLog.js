@@ -1,10 +1,11 @@
 import LineChart from './LineChart';
+import Term from './Term';
 import { formatMoney, formatPct, formatUsd, tone } from '@/lib/format';
 
-function Stat({ label, value, t, hint }) {
+function Stat({ label, value, t, hint, term }) {
   return (
-    <div className="stat" title={hint}>
-      <div className="stat-label">{label}</div>
+    <div className="stat" title={term ? undefined : hint}>
+      <div className="stat-label">{term ? <Term id={term} align="start">{label}</Term> : label}</div>
       <div className={`stat-value ${t || ''}`}>{value}</div>
     </div>
   );
@@ -25,18 +26,18 @@ export default function TradeLog({ log }) {
         </div>
       )}
 
-      <div className="stats">
-        <Stat label="Net result" value={formatMoney(s.netPnl)} t={tone(s.netPnl)} hint="Profit or loss on closed trades, after fees" />
-        <Stat label="Return" value={formatPct(s.returnPct)} t={tone(s.returnPct)} hint={`On a starting balance of ${formatUsd(log.startingBalance)}`} />
-        <Stat label="Win rate" value={s.winRate === null ? '—' : `${s.winRate.toFixed(0)}%`} hint={`${s.wins} wins, ${s.losses} losses`} />
-        <Stat label="Worst drop" value={s.maxDrawdown ? `−${formatUsd(s.maxDrawdown)}` : '$0.00'} t={s.maxDrawdown ? 'down' : ''} hint={`Biggest fall from a high point: ${formatPct(-s.maxDrawdownPct)}`} />
+      <div className="stats" data-reveal>
+        <Stat term="netResult" label="Net result" value={formatMoney(s.netPnl)} t={tone(s.netPnl)} hint="Profit or loss on closed trades, after fees" />
+        <Stat term="returnPct" label="Return" value={formatPct(s.returnPct)} t={tone(s.returnPct)} hint={`On a starting balance of ${formatUsd(log.startingBalance)}`} />
+        <Stat term="winRate" label="Win rate" value={s.winRate === null ? '—' : `${s.winRate.toFixed(0)}%`} hint={`${s.wins} wins, ${s.losses} losses`} />
+        <Stat term="worstDrop" label="Worst drop" value={s.maxDrawdown ? `−${formatUsd(s.maxDrawdown)}` : '$0.00'} t={s.maxDrawdown ? 'down' : ''} hint={`Biggest fall from a high point: ${formatPct(-s.maxDrawdownPct)}`} />
         <Stat label="Average win" value={formatMoney(s.avgWin)} t="up" />
         <Stat label="Average loss" value={formatMoney(s.avgLoss)} t="down" />
-        <Stat label="Profit factor" value={s.profitFactor === null ? '—' : s.profitFactor.toFixed(2)} hint="Money won divided by money lost. Above 1 means the wins outweigh the losses." />
+        <Stat term="profitFactor" label="Profit factor" value={s.profitFactor === null ? '—' : s.profitFactor.toFixed(2)} hint="Money won divided by money lost. Above 1 means the wins outweigh the losses." />
         <Stat label="Trades" value={`${s.closedCount} closed · ${s.openCount} open`} />
       </div>
 
-      <div className="panel">
+      <div className="panel" data-reveal>
         <div className="group-head">
           <h3>Account balance over time</h3>
           <span className="muted small">Dashed line is the starting balance</span>
@@ -44,7 +45,7 @@ export default function TradeLog({ log }) {
         <LineChart points={log.curve} tone={tone(s.netPnl)} label="Balance" baseline={log.startingBalance} />
       </div>
 
-      <div className="panel table-wrap">
+      <div className="panel table-wrap" data-reveal>
         <table className="trades">
           <thead>
             <tr>

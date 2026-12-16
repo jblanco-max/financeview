@@ -19,7 +19,7 @@ function fmtAxis(v, money) {
   return money ? `$${s}` : s;
 }
 
-function fmtTime(t, withTime) {
+export function fmtTime(t, withTime) {
   const d = new Date(t);
   return withTime
     ? d.toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
@@ -27,7 +27,7 @@ function fmtTime(t, withTime) {
 }
 
 // A line chart with a hover readout. points: [{ t: ms, p: number }]
-export default function LineChart({ points = [], tone = 'flat', label = 'Price', money = true, baseline = null }) {
+export default function LineChart({ points = [], tone = 'flat', label = 'Price', money = true, baseline = null, onScrub = null }) {
   const svgRef = useRef(null);
   const [hover, setHover] = useState(null);
   const gid = `g${useId().replace(/:/g, '')}`;
@@ -71,6 +71,12 @@ export default function LineChart({ points = [], tone = 'flat', label = 'Price',
       }
     });
     setHover(best);
+    onScrub?.(points[best]);
+  }
+
+  function onLeave() {
+    setHover(null);
+    onScrub?.(null);
   }
 
   const yTicks = niceTicks(geo.minY, geo.maxY);
@@ -79,6 +85,7 @@ export default function LineChart({ points = [], tone = 'flat', label = 'Price',
 
   return (
     <div className="chart">
+      {!onScrub && (
       <div className="chart-readout" aria-live="polite">
         {hp ? (
           <>
@@ -89,6 +96,7 @@ export default function LineChart({ points = [], tone = 'flat', label = 'Price',
           <span className="muted">Move over the chart to see {label.toLowerCase()} at each point.</span>
         )}
       </div>
+      )}
       <svg
         ref={svgRef}
         className={`linechart chart-${tone}`}
@@ -96,8 +104,10 @@ export default function LineChart({ points = [], tone = 'flat', label = 'Price',
         role="img"
         aria-label={`${label} chart`}
         onMouseMove={onMove}
+        onTouchStart={(e) => e.touches[0] && onMove(e.touches[0])}
         onTouchMove={(e) => e.touches[0] && onMove(e.touches[0])}
-        onMouseLeave={() => setHover(null)}
+        onTouchEnd={onLeave}
+        onMouseLeave={onLeave}
       >
         {yTicks.map((v) => (
           <g key={`y${v}`}>
@@ -123,6 +133,7 @@ export default function LineChart({ points = [], tone = 'flat', label = 'Price',
         <path key={`l${geo.d.length}${points[0].t}`} d={geo.d} className="chart-line" pathLength="1" />
         {hp && (
           <g>
+            <rect x={geo.sx(hp.t)} y={0} width={W - geo.sx(hp.t)} height={H - PAD.bottom + 4} className="scrub-dim" />
             <line x1={geo.sx(hp.t)} x2={geo.sx(hp.t)} y1={PAD.top} y2={PAD.top + geo.ih} className="crosshair" />
             <circle cx={geo.sx(hp.t)} cy={geo.sy(hp.p)} r="5" className="dot" />
           </g>

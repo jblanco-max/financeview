@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Term from './Term';
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -31,7 +32,7 @@ function CountUp({ to, decimals = 0, delay = 0, duration = 1400 }) {
 }
 
 // A score ring: value is 0..1, tone picks the color.
-export default function RingStat({ value, number, decimals = 0, suffix = '', tone = 'strain', label, caption, size = 'md', delay = 0 }) {
+export default function RingStat({ value, number, decimals = 0, suffix = '', tone = 'strain', label, term, caption, size = 'md', delay = 0 }) {
   const R = 52;
   const C = 2 * Math.PI * R;
   const fill = Number.isFinite(value) ? Math.min(Math.max(value, 0), 1) : 0;
@@ -61,7 +62,7 @@ export default function RingStat({ value, number, decimals = 0, suffix = '', ton
         </div>
       </div>
       <figcaption>
-        <span className="ring-label">{label}</span>
+        <span className="ring-label">{term ? <Term id={term}>{label}</Term> : label}</span>
         <span className="ring-caption">{caption}</span>
       </figcaption>
     </figure>

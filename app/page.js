@@ -3,6 +3,7 @@ import InsightsFeed from '@/components/InsightsFeed';
 import TradeLog from '@/components/TradeLog';
 import { AutoRefresh, MarketStatus, UpdatedAt } from '@/components/LiveBits';
 import RingStat from '@/components/RingStat';
+import { ScrollReveal, TabBar } from '@/components/Motion';
 import { getMarketSnapshot, REFRESH_SECONDS } from '@/lib/markets';
 import { buildPulse } from '@/lib/pulse';
 import { analyzeTrades } from '@/lib/trades';
@@ -37,6 +38,7 @@ export default async function Home() {
   return (
     <>
       <AutoRefresh seconds={REFRESH_SECONDS} />
+      <ScrollReveal />
       <header className="topbar">
         <div className="wrap topbar-inner">
           <a className="brand" href="#today">
@@ -87,6 +89,7 @@ export default async function Home() {
               value={breadth === null ? null : breadth / 100}
               number={breadth}
               suffix="%"
+              term="breadth"
               label="Breadth"
               caption={moved.length ? `${upCount} of ${moved.length} markets are up today` : 'Waiting for prices'}
             />
@@ -96,6 +99,7 @@ export default async function Home() {
               number={volatility}
               decimals={1}
               suffix="%"
+              term="volatility"
               label="Volatility"
               caption="Average size of today’s moves, up or down"
               delay={180}
@@ -105,13 +109,14 @@ export default async function Home() {
               value={winRate === null ? null : winRate / 100}
               number={winRate}
               suffix="%"
+              term="winRate"
               label="Win rate"
               caption={log.isSample ? 'Closed trades that made money (sample trades)' : 'Closed trades that made money'}
               delay={360}
             />
           </div>
 
-          <div className="pulse" aria-labelledby="pulse-title">
+          <div className="pulse" aria-labelledby="pulse-title" data-reveal>
             <div className="group-head">
               <h2 id="pulse-title">Market pulse</h2>
               <span className="muted small">Written from today&apos;s price moves. Not a prediction.</span>
@@ -129,25 +134,31 @@ export default async function Home() {
         </section>
 
         <section id="markets" className="section">
-          <h2>Markets</h2>
-          <p className="muted section-sub">Tap a market to see its chart.</p>
+          <div data-reveal>
+            <h2>Markets</h2>
+            <p className="muted section-sub">Tap a market to see its chart. Drag across the chart to look back in time.</p>
+          </div>
           <MarketBoard crypto={snap.crypto} indexes={snap.indexes} stocks={snap.stocks} />
         </section>
 
         <section id="insights" className="section">
-          <h2>Insights</h2>
-          <p className="muted section-sub">Your own notes on the market. Edit <code>data/insights.json</code> to add more.</p>
+          <div data-reveal>
+            <h2>Insights</h2>
+            <p className="muted section-sub">Your own notes on the market. Edit <code>data/insights.json</code> to add more.</p>
+          </div>
           <InsightsFeed items={insights.items} />
         </section>
 
         <section id="trades" className="section">
-          <h2>Trade log</h2>
-          <p className="muted section-sub">Every trade, wins and losses, with the reason it was taken.</p>
+          <div data-reveal>
+            <h2>Trade log</h2>
+            <p className="muted section-sub">Every trade, wins and losses, with the reason it was taken.</p>
+          </div>
           <TradeLog log={log} />
         </section>
       </main>
 
-      <footer className="footer">
+      <footer className="footer" data-reveal>
         <div className="wrap">
           <p>
             <strong>Not financial advice.</strong> Everything on this site is for information only. Prices can be delayed or
@@ -159,24 +170,7 @@ export default async function Home() {
         </div>
       </footer>
 
-      <nav className="tabbar" aria-label="Sections">
-        <a href="#today">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8" /><path d="M12 4a8 8 0 0 1 8 8" /></svg>
-          Today
-        </a>
-        <a href="#markets">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 7-8" /></svg>
-          Markets
-        </a>
-        <a href="#insights">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v10H9l-4 4z" /></svg>
-          Insights
-        </a>
-        <a href="#trades">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
-          Trades
-        </a>
-      </nav>
+      <TabBar />
     </>
   );
 }

@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Sparkline from './Sparkline';
-import LineChart from './LineChart';
+import LineChart, { fmtTime } from './LineChart';
 import { formatPct, formatPrice, formatUsd, tone } from '@/lib/format';
 
 const showPrice = (a) => (a.kind === 'index' ? formatPrice(a.price) : formatUsd(a.price));
@@ -57,7 +57,7 @@ function Card({ asset, selected, onSelect }) {
 
 function Group({ title, note, assets, selected, onSelect }) {
   return (
-    <section className="group" aria-label={title}>
+    <section className="group" aria-label={title} data-reveal>
       <div className="group-head">
         <h3>{title}</h3>
         {note && <span className="muted small">{note}</span>}
@@ -75,6 +75,11 @@ export default function MarketBoard({ crypto, indexes, stocks }) {
   const all = [...crypto, ...indexes, ...stocks];
   const firstOk = all.find((a) => a.ok && a.series.length > 1);
   const [selected, setSelected] = useState(firstOk ? firstOk.key : null);
+  const [scrub, setScrub] = useState(null);
+  const choose = (key) => {
+    setScrub(null);
+    setSelected(key);
+  };
   const current = all.find((a) => a.key === selected && a.ok);
 
   return (
@@ -86,20 +91,31 @@ export default function MarketBoard({ crypto, indexes, stocks }) {
               <div className="detail-title">
                 <span className="ticker">{current.symbol}</span> {current.name}
               </div>
-              <div className="detail-price">{showPrice(current)}</div>
+              <div className={`detail-price ${scrub ? 'is-scrub' : ''}`} aria-live="off">
+                {scrub ? (current.kind === 'index' ? formatPrice(scrub.p) : formatUsd(scrub.p)) : showPrice(current)}
+              </div>
             </div>
             <div className="detail-changes">
-              <Change value={current.changeDay} label={current.dayLabel} />
-              <Change value={current.changeWeek} label={current.weekLabel} />
+              {scrub ? (
+                <Change
+                  value={((scrub.p - current.series[0].p) / current.series[0].p) * 100}
+                  label={`since ${fmtTime(current.series[0].t, false)} · ${fmtTime(scrub.t, (current.series.at(-1).t - current.series[0].t) / 3600000 <= 240)}`}
+                />
+              ) : (
+                <>
+                  <Change value={current.changeDay} label={current.dayLabel} />
+                  <Change value={current.changeWeek} label={current.weekLabel} />
+                </>
+              )}
               <span className="muted small">Chart: last {current.seriesLabel} · {current.source}</span>
             </div>
           </div>
-          <LineChart points={current.series} tone={tone(current.changeWeek ?? current.changeDay)} label={`${current.name} price`} money={current.kind !== 'index'} />
+          <LineChart points={current.series} tone={tone(current.changeWeek ?? current.changeDay)} label={`${current.name} price`} money={current.kind !== 'index'} onScrub={setScrub} />
         </div>
       )}
-      <Group title="Crypto" note="Trades 24/7" assets={crypto} selected={selected} onSelect={setSelected} />
-      <Group title="Market indexes" note="Index points, not dollars" assets={indexes} selected={selected} onSelect={setSelected} />
-      <Group title="Large US stocks" note="Prices in USD" assets={stocks} selected={selected} onSelect={setSelected} />
+      <Group title="Crypto" note="Trades 24/7" assets={crypto} selected={selected} onSelect={choose} />
+      <Group title="Market indexes" note="Index points, not dollars" assets={indexes} selected={selected} onSelect={choose} />
+      <Group title="Large US stocks" note="Prices in USD" assets={stocks} selected={selected} onSelect={choose} />
     </div>
   );
 }
