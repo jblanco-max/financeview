@@ -129,8 +129,8 @@ export default function LineChart({ points = [], tone = 'flat', label = 'Price',
             <stop offset="1" stopColor="currentColor" stopOpacity="0" />
           </linearGradient>
         </defs>
-        <path key={`a${geo.d.length}${points[0].t}`} d={geo.area} className="chart-area" fill={`url(#${gid})`} />
-        <path key={`l${geo.d.length}${points[0].t}`} d={geo.d} className="chart-line" pathLength="1" />
+        <path key={`a${label}${points[0].t}`} d={geo.area} className="chart-area" fill={`url(#${gid})`} />
+        <path key={`l${label}${points[0].t}`} d={geo.d} className="chart-line" pathLength="1" />
         {hp && (
           <g>
             <rect x={geo.sx(hp.t)} y={0} width={W - geo.sx(hp.t)} height={H - PAD.bottom + 4} className="scrub-dim" />

@@ -1,6 +1,7 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { Ticker, useLiveCrypto } from './LiveCrypto';
 import Sparkline from './Sparkline';
 import LineChart, { fmtTime } from './LineChart';
 import { formatPct, formatPrice, formatUsd, tone } from '@/lib/format';
@@ -43,7 +44,9 @@ function Card({ asset, selected, onSelect }) {
         <span className="ticker">{asset.symbol}</span>
         <span className="name">{asset.name}</span>
       </div>
-      <div className="price">{showPrice(asset)}</div>
+      <div className="price">
+        <Ticker value={asset.price}>{showPrice(asset)}</Ticker>
+      </div>
       <div className="card-foot">
         <div className="changes">
           <Change value={asset.changeDay} label={asset.dayLabel} />
@@ -71,7 +74,19 @@ function Group({ title, note, assets, selected, onSelect }) {
   );
 }
 
-export default function MarketBoard({ crypto, indexes, stocks }) {
+// Lays the latest streamed price over the server's crypto data.
+function withLive(asset, live) {
+  if (!asset.ok || !live) return asset;
+  const last = asset.series.at(-1);
+  const series = last && live.time > last.t ? [...asset.series, { t: live.time, p: live.price }] : asset.series;
+  const changeDay = live.open24h ? ((live.price - live.open24h) / live.open24h) * 100 : asset.changeDay;
+  return { ...asset, price: live.price, changeDay, series };
+}
+
+export default function MarketBoard({ crypto: serverCrypto, indexes, stocks, live = true }) {
+  const symbols = serverCrypto.map((a) => a.key);
+  const { prices, status } = useLiveCrypto(symbols, live);
+  const crypto = useMemo(() => serverCrypto.map((a) => withLive(a, prices[a.key])), [serverCrypto, prices]);
   const all = [...crypto, ...indexes, ...stocks];
   const firstOk = all.find((a) => a.ok && a.series.length > 1);
   const [selected, setSelected] = useState(firstOk ? firstOk.key : null);
@@ -92,7 +107,7 @@ export default function MarketBoard({ crypto, indexes, stocks }) {
                 <span className="ticker">{current.symbol}</span> {current.name}
               </div>
               <div className={`detail-price ${scrub ? 'is-scrub' : ''}`} aria-live="off">
-                {scrub ? (current.kind === 'index' ? formatPrice(scrub.p) : formatUsd(scrub.p)) : showPrice(current)}
+                {scrub ? (current.kind === 'index' ? formatPrice(scrub.p) : formatUsd(scrub.p)) : <Ticker value={current.price}>{showPrice(current)}</Ticker>}
               </div>
             </div>
             <div className="detail-changes">
@@ -113,7 +128,20 @@ export default function MarketBoard({ crypto, indexes, stocks }) {
           <LineChart points={current.series} tone={tone(current.changeWeek ?? current.changeDay)} label={`${current.name} price`} money={current.kind !== 'index'} onScrub={setScrub} />
         </div>
       )}
-      <Group title="Crypto" note="Trades 24/7" assets={crypto} selected={selected} onSelect={choose} />
+      <Group
+        title="Crypto"
+        note={
+          status === 'live' ? (
+            <span className="live-note">
+              <span className="dot-live" aria-hidden="true" /> Live, updates every second
+            </span>
+          ) : status === 'connecting' ? (
+            'Connecting to live prices…'
+          ) : (
+            'Trades 24/7. Refreshes every minute'
+          )
+        }
+        assets={crypto} selected={selected} onSelect={choose} />
       <Group title="Market indexes" note="Index points, not dollars" assets={indexes} selected={selected} onSelect={choose} />
       <Group title="Large US stocks" note="Prices in USD" assets={stocks} selected={selected} onSelect={choose} />
     </div>

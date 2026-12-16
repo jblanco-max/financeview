@@ -138,7 +138,7 @@ export default async function Home() {
             <h2>Markets</h2>
             <p className="muted section-sub">Tap a market to see its chart. Drag across the chart to look back in time.</p>
           </div>
-          <MarketBoard crypto={snap.crypto} indexes={snap.indexes} stocks={snap.stocks} />
+          <MarketBoard crypto={snap.crypto} indexes={snap.indexes} stocks={snap.stocks} live={!snap.demo} />
         </section>
 
         <section id="insights" className="section">
