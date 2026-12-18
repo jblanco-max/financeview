@@ -1,6 +1,6 @@
-name: Trend bot
+name: Trading bots
 
-# Runs the paper trading bot every hour, around the clock, on GitHub's servers.
+# Runs the paper trading bots (trend + swing) every hour, around the clock, on GitHub's servers.
 # It trades only on the Alpaca PAPER account and saves trades to data/trades.json,
 # which updates the website's trade log.
 on:
@@ -35,23 +35,29 @@ jobs:
 
       - run: pip install -r bot/requirements.txt
 
-      - name: Run the bot
+      - name: Run the bots
         env:
           ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
           ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
           TRADES_FILE: ${{ github.workspace }}/data/trades.json
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
+          FLAG=""
           if [ -z "$ALPACA_KEY" ] || [ -z "$ALPACA_SECRET" ]; then
             echo "::warning::Add ALPACA_KEY and ALPACA_SECRET under Settings > Secrets and variables > Actions. Doing a practice run until then."
-            python bot/trend_bot.py --dry-run
+            FLAG="--dry-run"
           elif [ "$DRY_RUN" = "true" ]; then
-            python bot/trend_bot.py --dry-run
-          else
-            python bot/trend_bot.py
+            FLAG="--dry-run"
           fi
+          status=0
+          echo "--- Trend bot (daily prices) ---"
+          python bot/trend_bot.py $FLAG || status=1
+          echo "--- Swing bot (hourly dips and bounces) ---"
+          python bot/swing_bot.py $FLAG || status=1
+          echo "BOT_STATUS=$status" >> "$GITHUB_ENV"
 
       - name: Save new trades to the site
+        if: always()
         run: |
           if git diff --quiet -- data/trades.json; then
             echo "No new trades."
@@ -66,4 +72,10 @@ jobs:
             sleep 10
           done
           echo "::error::Could not save the trade log to GitHub."
+          exit 1
+
+      - name: Report a bot error
+        if: env.BOT_STATUS == '1'
+        run: |
+          echo "::error::A bot hit an error. Open the Run the bots step above to see it."
           exit 1

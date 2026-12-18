@@ -27,7 +27,7 @@ env_file.load()
 # ---- Settings you may want to change ----
 SYMBOLS = ["BTC/USD", "ETH/USD", "SOL/USD"]
 AVG_DAYS = 20
-DOLLARS_PER_TRADE = 3000      # three coins x $3,000 fits the site's $10,000 balance
+DOLLARS_PER_TRADE = 1500      # trend bot + swing bot, 3 coins each x $1,500, stays under the site's $10,000
 STOP_LOSS_PCT = 8
 FEE_RATE = 0.0025             # estimate: Alpaca's lowest crypto taker fee
 BOT_NAME = "Trend bot"
@@ -102,14 +102,23 @@ def market(trading, symbol, side, qty=None, notional=None):
     return wait_for_fill(trading, trading.submit_order(req).id)
 
 
-def account_holds(trading, symbol):
-    """True if the Alpaca account already holds a real position in this coin.
+def logged_qty(journal, name):
+    """How much of this coin the trade log says all bots hold right now."""
+    return sum(t["size"] for t in journal.open_trades() if t["symbol"] == name)
+
+
+def account_holds(trading, symbol, logged=0.0):
+    """True if the Alpaca account holds more of this coin than the trade log accounts for.
     Stops a double buy if a trade was placed but never made it into the log."""
     try:
         pos = trading.get_open_position(symbol.replace("/", ""))
-        return float(pos.market_value) >= MIN_POSITION_USD
+        qty, value = float(pos.qty), float(pos.market_value)
     except Exception:
         return False
+    if qty <= 0:
+        return False
+    untracked_value = (qty - logged) * (value / qty)
+    return untracked_value >= MIN_POSITION_USD
 
 
 def held_qty(trading, symbol, recorded):
@@ -141,7 +150,7 @@ def run(data_client, trading=None, dry_run=True, now=None, journal_path=JOURNAL)
         if dry_run or action == "hold":
             continue
 
-        if action == "buy" and account_holds(trading, sym):
+        if action == "buy" and account_holds(trading, sym, logged_qty(journal, name)):
             log(f"  skipped: the account already holds {name}, but the trade log has no open trade for it")
             continue
         if action == "buy":

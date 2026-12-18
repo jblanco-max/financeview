@@ -72,10 +72,10 @@ class TrendBotTest(unittest.TestCase):
         t = self.trades()
         self.assertEqual(len(t), 1)
         self.assertEqual((t[0]["symbol"], t[0]["status"], t[0]["side"]), ("BTC", "open", "long"))
-        self.assertAlmostEqual(t[0]["size"] * t[0]["entry"], 3000, delta=1)
+        self.assertAlmostEqual(t[0]["size"] * t[0]["entry"], tb.DOLLARS_PER_TRADE, delta=1)
         self.assertIn("crossing above", t[0]["reason"])
         order = next(iter(acct.orders.values())).req
-        self.assertEqual(order.notional, 3000)
+        self.assertEqual(order.notional, tb.DOLLARS_PER_TRADE)
         # Running again the same day must not buy a second time.
         self.run_bot(series, {"BTC/USD": 110.0})
         self.assertEqual(len(self.trades()), 1)
