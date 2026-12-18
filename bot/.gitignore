@@ -1,0 +1,4 @@
+bot.log
+trades.json
+keys.env
+__pycache__/
