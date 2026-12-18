@@ -1,5 +1,4 @@
 {
-  "_howTo": "Your bots add trades here. Each trade looks like: { \"id\": \"t01\", \"bot\": \"Trend bot\", \"symbol\": \"BTC\", \"side\": \"long\", \"size\": 0.02, \"entry\": 91200, \"exit\": 94850, \"fees\": 3.7, \"openedAt\": \"2026-11-03T14:10:00Z\", \"closedAt\": \"2026-11-05T09:30:00Z\", \"status\": \"closed\", \"reason\": \"Why it opened\", \"exitReason\": \"Why it closed\" }. side is long or short. size is the number of coins or shares. status is closed or open (open trades use the live price and leave exit and closedAt out). symbol must match a symbol on the site, such as BTC or AAPL. mode is paper or live.",
   "mode": "paper",
   "sample": false,
   "startingBalance": 10000,
