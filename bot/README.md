@@ -1,14 +1,17 @@
 # Trading bots (paper trading)
 
-Runs every hour on GitHub Actions (`.github/workflows/trend-bot.yml`), trades only on the
-Alpaca **paper** account, and writes each trade to `data/trades.json`, which feeds the
-site's trade log.
+Runs nonstop on the PC with `live_bots.py`, trades only on the Alpaca **paper** account,
+and writes each trade to `data/trades.json`, which feeds the site's trade log. It starts by
+itself at Windows sign-in. Activity is logged to `bot/bot.log` on the PC.
+
+The swing bot checks live prices every 20 seconds. The trend bot is checked hourly.
+The GitHub workflow is a practice check only: it never places orders.
 
 Two bots run side by side, $1,500 per trade each, so the site can show which works better.
 
 ## Swing bot (hourly dips and bounces): `swing_bot.py`
 
-- **Buy** when a coin's hourly close is 1.5% or more below its 24-hour average.
+- **Buy** when a coin's live price is 1.5% or more below its 24-hour average. After a sale it waits 30 minutes before buying that coin again.
 - **Sell** at 2% above the buy price, or when it bounces back to its 24-hour average while
   at least 0.6% above the buy price (covers fees), or at 4% below the buy price (safety stop).
 - Trades often, in falling and rising markets. Each round trip pays about 0.5% in fees.
@@ -24,14 +27,14 @@ Settings are at the top of each bot file.
 
 ## Keys
 
-In GitHub: Settings > Secrets and variables > Actions > New repository secret.
-Add `ALPACA_KEY` and `ALPACA_SECRET` (your paper keys). Until both exist, the bot only does practice runs.
+On the PC the keys are in `bot/keys.env` (never committed). The GitHub practice check uses
+the `ALPACA_KEY` and `ALPACA_SECRET` repository secrets.
 
 ## Running and checking it
 
-- **Run now:** Actions tab > Trading bots > Run workflow (tick "Practice run" for no orders).
-- **See its decisions:** Actions tab > Trading bots > open a run > "Run the bots".
-- **Pause it:** Actions tab > Trading bots > the ... menu > Disable workflow.
+- **On the PC:** `start-live-bots.bat` starts it and adds it to Windows startup;
+  `stop-live-bots.bat` stops it and removes it from startup. Its decisions are in `bot/bot.log`.
+- **Practice check in the cloud:** Actions tab > Trading bots (practice check) > Run workflow.
 
 ## Tests
 

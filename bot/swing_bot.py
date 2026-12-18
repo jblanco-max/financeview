@@ -42,12 +42,15 @@ def finished_hourly_closes(bars, now):
 
 
 def decide(name, closes, open_trade):
-    """Returns ("buy" | "sell" | "hold", plain-English reason)."""
+    """Hourly check: the last finished hourly close against the 24-hour average.
+    Returns ("buy" | "sell" | "hold", plain-English reason)."""
     if len(closes) < AVG_HOURS:
         return "hold", f"{name}: not enough hourly history yet ({len(closes)} hours)."
-    close = closes[-1]
-    avg = tb.average(closes[-AVG_HOURS:])
+    return decide_price(name, closes[-1], tb.average(closes[-AVG_HOURS:]), open_trade)
 
+
+def decide_price(name, close, avg, open_trade):
+    """Same rules for any price, including a live one, against a 24-hour average."""
     if open_trade:
         entry = open_trade["entry"]
         change = (close - entry) / entry * 100
@@ -65,6 +68,26 @@ def decide(name, closes, open_trade):
         return "buy", f"Dropped to {money(close)}, {dip:.1f}% below its 24-hour average of {money(avg)}; buying the dip."
     side = "below" if close < avg else "above"
     return "hold", f"{name}: {abs(dip):.1f}% {side} its 24-hour average, waiting for a {DIP_PCT}% dip."
+
+
+def act(trading, journal, sym, action, reason, open_trade):
+    """Places the paper order and records it. Returns True if a trade happened."""
+    name = site_symbol(sym)
+    if action == "buy":
+        if tb.account_holds(trading, sym, tb.logged_qty(journal, name)):
+            tb.log(f"  skipped: the account holds more {name} than the trade log shows")
+            return False
+        qty, price = tb.market(trading, sym, "buy", notional=DOLLARS_PER_TRADE)
+        journal.open_trade(sym, "long", qty, price, reason=reason, bot=BOT_NAME,
+                           fees=qty * price * tb.FEE_RATE)
+        tb.log(f"  bought {qty} {name} at {money(price)}")
+        return True
+    if action == "sell":
+        qty, price = tb.market(trading, sym, "sell", qty=tb.held_qty(trading, sym, open_trade["size"]))
+        journal.close_trade(open_trade["id"], price, exit_reason=reason, fees=qty * price * tb.FEE_RATE)
+        tb.log(f"  sold {qty} {name} at {money(price)}")
+        return True
+    return False
 
 
 def run(data_client, trading=None, dry_run=True, now=None, journal_path=tb.JOURNAL):
@@ -87,19 +110,7 @@ def run(data_client, trading=None, dry_run=True, now=None, journal_path=tb.JOURN
         if dry_run or action == "hold":
             continue
 
-        if action == "buy":
-            if tb.account_holds(trading, sym, tb.logged_qty(journal, name)):
-                tb.log(f"  skipped: the account holds more {name} than the trade log shows")
-                continue
-            qty, price = tb.market(trading, sym, "buy", notional=DOLLARS_PER_TRADE)
-            journal.open_trade(sym, "long", qty, price, reason=reason, bot=BOT_NAME,
-                               fees=qty * price * tb.FEE_RATE)
-            tb.log(f"  bought {qty} {name} at {money(price)}")
-        else:
-            qty, price = tb.market(trading, sym, "sell", qty=tb.held_qty(trading, sym, open_trade["size"]))
-            journal.close_trade(open_trade["id"], price, exit_reason=reason, fees=qty * price * tb.FEE_RATE)
-            tb.log(f"  sold {qty} {name} at {money(price)}")
-        changed = True
+        changed = act(trading, journal, sym, action, reason, open_trade) or changed
 
     if os.environ.get("SITE_REPO") and not dry_run:
         try:
