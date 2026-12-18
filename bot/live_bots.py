@@ -23,7 +23,9 @@ sys.path.insert(0, HERE)
 import env_file  # noqa: E402
 
 env_file.load()
-os.environ.pop("SITE_REPO", None)  # this runner pushes the repo's own trade log itself
+# This runner pushes the repo's own trade log itself. An empty value (not a missing one)
+# stops env_file.load() in the other modules from putting keys.env's SITE_REPO back.
+os.environ["SITE_REPO"] = ""
 os.environ["TRADES_FILE"] = os.path.join(REPO, "data", "trades.json")
 
 import swing_bot as sb  # noqa: E402
@@ -38,6 +40,7 @@ PUSH_EVERY = 5 * 60         # at most one website update every 5 minutes
 STATUS_EVERY = 30 * 60      # a status line in bot.log every 30 minutes
 COOLDOWN = 30 * 60          # after a swing sale, wait this long before buying that coin again
 LOCK_PORT = 47613           # stops a second copy from running at the same time
+HEARTBEAT = os.path.join(HERE, "heartbeat.txt")
 GIT = shutil.which("git") or r"C:\Program Files\Git\cmd\git.exe"
 
 
@@ -71,6 +74,32 @@ def push():
         return True
     tb.log(f"  site: push failed, will retry ({res.stderr.strip()[:200]})")
     return False
+
+
+def beat(note=""):
+    """Writes the time of the latest check, so anyone can see the bots are alive."""
+    try:
+        with open(HEARTBEAT, "w") as f:
+            f.write(f"{datetime.now(timezone.utc):%Y-%m-%d %H:%M:%S} UTC  {note}\n")
+    except OSError:
+        pass
+
+
+def update_code():
+    """Gets the latest from GitHub. Returns True if the bot's own code changed."""
+    before = git("rev-parse", "HEAD").stdout.strip()
+    git("pull", "--rebase", "--autostash")
+    after = git("rev-parse", "HEAD").stdout.strip()
+    if not before or before == after:
+        return False
+    changed = git("diff", "--name-only", before, after, "--", "bot/").stdout.split()
+    return any(f.endswith(".py") for f in changed)
+
+
+def restart(lock):
+    tb.log("Bot code updated on GitHub; restarting with the new version.")
+    lock.close()
+    os.execv(sys.executable, [sys.executable, os.path.abspath(__file__)])
 
 
 def rotate_log():
@@ -156,6 +185,8 @@ def main():
                 last_avg = now
                 rotate_log()
             if now - last_trend >= TREND_EVERY:
+                if last_trend and update_code():
+                    restart(lock)
                 tb.run(data_client, trading, dry_run=False, now=utc_now, journal_path=JOURNAL)
                 save_locally("Trend bot: update paper trade log")
                 last_trend = now
@@ -167,6 +198,7 @@ def main():
             if now - last_push >= PUSH_EVERY and unpushed():
                 push()
                 last_push = now
+            beat(f"checked live prices; {len(averages)} coins tracked")
         except Exception as err:  # network blips, Alpaca hiccups: wait and keep going
             tb.log(f"error: {err}. Trying again in 60 seconds.")
             time.sleep(60)

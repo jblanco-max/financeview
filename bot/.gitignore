@@ -1,4 +1,6 @@
 bot.log
+bot.old.log
+heartbeat.txt
 trades.json
 keys.env
 __pycache__/
