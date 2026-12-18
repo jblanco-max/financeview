@@ -44,8 +44,13 @@ HEARTBEAT = os.path.join(HERE, "heartbeat.txt")
 GIT = shutil.which("git") or r"C:\Program Files\Git\cmd\git.exe"
 
 
+# On Windows, run git with no window, so nothing flashes on screen every few minutes.
+NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+
+
 def git(*args):
-    return subprocess.run([GIT, "-C", REPO, *args], capture_output=True, text=True, timeout=180)
+    return subprocess.run([GIT, "-C", REPO, *args], capture_output=True, text=True, timeout=180,
+                          creationflags=NO_WINDOW)
 
 
 def save_locally(note):

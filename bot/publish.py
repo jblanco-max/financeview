@@ -21,7 +21,8 @@ def publish(journal_path, repo_dir, force=False):
 
     def git(*args):
         return subprocess.run(["git", "-C", repo_dir, *args],
-                              check=True, capture_output=True, text=True).stdout
+                              check=True, capture_output=True, text=True,
+                              creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout
 
     git("pull", "--rebase", "--quiet")
     target = os.path.join(repo_dir, "data", "trades.json")
