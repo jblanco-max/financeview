@@ -2,5 +2,21 @@
   "mode": "paper",
   "sample": false,
   "startingBalance": 10000,
-  "trades": []
+  "trades": [
+    {
+      "id": "b8adee8b08",
+      "bot": "Trend bot",
+      "symbol": "ETH",
+      "side": "long",
+      "size": 0.953429179,
+      "entry": 1542.75,
+      "exit": null,
+      "fees": 3.68,
+      "openedAt": "2026-12-19T00:56:02Z",
+      "closedAt": null,
+      "status": "open",
+      "reason": "Closed at $1,514.41, crossing above its 20-day average of $1,484.10.",
+      "exitReason": ""
+    }
+  ]
 }
