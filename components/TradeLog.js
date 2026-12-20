@@ -1,6 +1,6 @@
 import LineChart from './LineChart';
 import Term from './Term';
-import { formatMoney, formatPct, formatUsd, tone } from '@/lib/format';
+import { formatHeld, formatMoney, formatPct, formatUsd, formatWhen, tone } from '@/lib/format';
 
 function Stat({ label, value, t, hint, term }) {
   return (
@@ -11,9 +11,74 @@ function Stat({ label, value, t, hint, term }) {
   );
 }
 
-function when(iso) {
-  if (!iso) return '—';
-  return new Date(iso).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+function BotChip({ bot }) {
+  if (!bot) return null;
+  const kind = /swing/i.test(bot) ? 'swing' : /trend/i.test(bot) ? 'trend' : 'other';
+  return <span className={`bot-chip bot-${kind}`}>{bot}</span>;
+}
+
+function Why({ reason, exitReason }) {
+  if (!reason && !exitReason) return null;
+  return (
+    <details className="why">
+      <summary>Why the bot did this</summary>
+      {reason && <p><span className="muted">Bought: </span>{reason}</p>}
+      {exitReason && <p><span className="muted">Sold: </span>{exitReason}</p>}
+    </details>
+  );
+}
+
+function OpenTrade({ t, now }) {
+  const tt = tone(t.pnl);
+  return (
+    <article className={`trade-card trade-open edge-${tt}`}>
+      <div className="trade-top">
+        <div className="trade-name">
+          <strong>{t.symbol}</strong>
+          <BotChip bot={t.bot} />
+        </div>
+        <span className="pill pill-trade-open status-pill"><span className="dot-live" />Open now</span>
+      </div>
+      <div className={`trade-result ${tt}`}>
+        {formatMoney(t.pnl)} <span className="small">{formatPct(t.pnlPct)}</span>
+      </div>
+      <div className="muted small">Result so far, at the live price. Changes until the bot sells.</div>
+      <dl className="trade-facts">
+        <div><dt>Bought at</dt><dd>{formatUsd(t.entry)}</dd></div>
+        <div><dt>Price now</dt><dd>{formatUsd(t.exitUsed)}</dd></div>
+        <div><dt>Opened</dt><dd>{formatWhen(t.openedAt)}</dd></div>
+        <div><dt>Held for</dt><dd>{formatHeld(now - Date.parse(t.openedAt))}</dd></div>
+      </dl>
+      <Why reason={t.reason} />
+    </article>
+  );
+}
+
+function ClosedTrade({ t }) {
+  const won = Number.isFinite(t.pnl) && t.pnl > 0;
+  const tt = tone(t.pnl);
+  return (
+    <article className={`trade-row edge-${tt}`}>
+      <div className="trade-row-main">
+        <div className="trade-name">
+          <span className={`pill status-pill ${won ? 'pill-win' : 'pill-loss'}`}>{won ? 'Closed · Win' : 'Closed · Loss'}</span>
+          <strong>{t.symbol}</strong>
+          <BotChip bot={t.bot} />
+        </div>
+        <div className="trade-line">
+          Bought {formatUsd(t.entry)} → Sold {formatUsd(t.exit)}
+        </div>
+        <div className="muted small">
+          {formatWhen(t.openedAt)} → {formatWhen(t.closedAt)} ET · held {formatHeld(Date.parse(t.closedAt) - Date.parse(t.openedAt))}
+        </div>
+        <Why reason={t.reason} exitReason={t.exitReason} />
+      </div>
+      <div className={`trade-row-result ${tt}`}>
+        <div className="trade-result">{formatMoney(t.pnl)}</div>
+        <div className="small">{formatPct(t.pnlPct)}</div>
+      </div>
+    </article>
+  );
 }
 
 export default function TradeLog({ log }) {
@@ -29,6 +94,11 @@ export default function TradeLog({ log }) {
       </div>
     );
   }
+  const now = Date.now();
+  const open = log.rows.filter((t) => t.status === 'open');
+  const closed = log.rows.filter((t) => t.status !== 'open');
+  const openPnl = open.reduce((a, t) => a + (Number.isFinite(t.pnl) ? t.pnl : 0), 0);
+
   return (
     <div className="tradelog">
       {log.isSample && (
@@ -48,60 +118,42 @@ export default function TradeLog({ log }) {
         <Stat label="Trades" value={`${s.closedCount} closed · ${s.openCount} open`} />
       </div>
 
+      <div className="trade-group" data-reveal>
+        <div className="group-head">
+          <h3>Open now <span className="count">{open.length}</span></h3>
+          {open.length > 0 && (
+            <span className={`small ${tone(openPnl)}`}>{formatMoney(openPnl)} so far, not counted in the stats yet</span>
+          )}
+        </div>
+        {open.length ? (
+          <div className="open-grid">
+            {open.map((t) => <OpenTrade key={t.id} t={t} now={now} />)}
+          </div>
+        ) : (
+          <p className="muted panel">Nothing open right now. The bots are watching for their next buy.</p>
+        )}
+      </div>
+
+      <div className="trade-group" data-reveal>
+        <div className="group-head">
+          <h3>Closed trades <span className="count">{closed.length}</span></h3>
+          <span className="muted small">Newest first · times in New York time</span>
+        </div>
+        {closed.length ? (
+          <div className="panel closed-list">
+            {closed.map((t) => <ClosedTrade key={t.id} t={t} />)}
+          </div>
+        ) : (
+          <p className="muted panel">No closed trades yet.</p>
+        )}
+      </div>
+
       <div className="panel" data-reveal>
         <div className="group-head">
           <h3>Account balance over time</h3>
-          <span className="muted small">Dashed line is the starting balance</span>
+          <span className="muted small">Closed trades only · dashed line is the starting balance</span>
         </div>
         <LineChart points={log.curve} tone={tone(s.netPnl)} label="Balance" baseline={log.startingBalance} />
-      </div>
-
-      <div className="panel table-wrap" data-reveal>
-        <table className="trades">
-          <thead>
-            <tr>
-              <th>Closed</th>
-              <th>Market</th>
-              <th>Side</th>
-              <th className="num">Entry</th>
-              <th className="num">Exit</th>
-              <th className="num">Result</th>
-              <th>Why it opened · why it closed</th>
-            </tr>
-          </thead>
-          <tbody>
-            {log.rows.map((t) => {
-              const tt = tone(t.pnl);
-              return (
-                <tr key={t.id} className={t.status === 'open' ? 'row-open' : ''}>
-                  <td data-label="Closed">{t.status === 'open' ? <span className="tag">Open</span> : when(t.closedAt)}</td>
-                  <td data-label="Market">
-                    <strong>{t.symbol}</strong>
-                    {t.bot && <div className="muted small">{t.bot}</div>}
-                  </td>
-                  <td data-label="Side">
-                    <span className={`side side-${t.side}`}>{t.side === 'short' ? 'Short' : 'Long'}</span>
-                  </td>
-                  <td data-label="Entry" className="num">{formatUsd(t.entry)}</td>
-                  <td data-label="Exit" className="num">
-                    {t.status === 'open' ? (t.exitUsed ? <span title="Live price">{formatUsd(t.exitUsed)}*</span> : '—') : formatUsd(t.exit)}
-                  </td>
-                  <td data-label="Result" className={`num ${tt}`}>
-                    <div>{formatMoney(t.pnl)}</div>
-                    <div className="small">{formatPct(t.pnlPct)}</div>
-                  </td>
-                  <td data-label="Why" className="why">
-                    <div>{t.reason}</div>
-                    {t.exitReason && <div className="muted small">{t.exitReason}</div>}
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-        {log.rows.some((t) => t.status === 'open') && (
-          <p className="muted small table-note">* Open trades use the live price, so their result changes until they close. They are not counted in the stats above.</p>
-        )}
       </div>
     </div>
   );

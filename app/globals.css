@@ -249,21 +249,51 @@ main { padding-top: 28px; padding-bottom: 48px; }
 .stat:nth-last-child(-n + 4) { border-bottom: 0; }
 .stat-label { color: var(--muted); font-size: 0.88rem; }
 .stat-value { font-family: var(--display); font-size: 2rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.15; margin-top: 2px; }
-.table-wrap { padding: 0; overflow: hidden; }
-.trades { width: 100%; border-collapse: collapse; font-size: 0.94rem; }
-.trades th { text-align: left; font-weight: 500; color: var(--muted); font-size: 0.84rem; padding: 14px 16px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-.trades td { padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-.trades tbody tr { transition: background 0.2s; }
-.trades tbody tr:hover { background: var(--surface-2); }
-.trades tr:last-child td { border-bottom: 0; }
-.trades .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.trades td.num > div:first-child { font-family: var(--display); font-size: 1.15rem; font-weight: 600; }
-.trades .why { min-width: 240px; max-width: 380px; }
-.row-open { background: var(--strain-soft); }
-.side { font-size: 0.8rem; font-weight: 600; padding: 3px 10px; border-radius: 999px; }
-.side-long { background: var(--up-soft); color: var(--up); }
-.side-short { background: var(--down-soft); color: var(--down); }
-.table-note { padding: 12px 16px; margin: 0; border-top: 1px solid var(--line); }
+/* Open and closed trades */
+.trade-group { display: grid; gap: 0; }
+.trade-group > .panel { margin: 0; }
+.count { display: inline-block; min-width: 1.6em; text-align: center; font-size: 0.9rem; font-family: var(--body); font-weight: 600; padding: 1px 8px; margin-left: 6px; border-radius: 999px; background: var(--surface-2); color: var(--muted); vertical-align: middle; }
+.status-pill { font-size: 0.76rem; padding: 4px 11px; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
+.pill-trade-open { color: var(--strain); background: var(--strain-soft); }
+.pill-trade-open .dot-live { animation: live-blue 2s ease-in-out infinite; }
+@keyframes live-blue {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(31, 163, 255, 0.6); }
+  50% { box-shadow: 0 0 0 5px rgba(31, 163, 255, 0); }
+}
+.pill-win { color: var(--up); background: var(--up-soft); }
+.pill-loss { color: var(--down); background: var(--down-soft); }
+.bot-chip { font-size: 0.76rem; font-weight: 600; padding: 2px 9px; border-radius: 999px; background: var(--surface-2); color: var(--muted); white-space: nowrap; }
+.bot-swing { color: var(--sleep); }
+.bot-trend { color: var(--mid); }
+.trade-name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.trade-name strong { font-family: var(--display); font-size: 1.35rem; font-weight: 600; letter-spacing: 0.01em; }
+.trade-result { font-family: var(--display); font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1.1; }
+
+.open-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.trade-card { background: var(--surface); border-radius: 22px; padding: 18px 20px; border: 1px solid rgba(31, 163, 255, 0.35); box-shadow: 0 0 0 1px rgba(31, 163, 255, 0.08), 0 0 24px rgba(31, 163, 255, 0.08); display: grid; gap: 6px; }
+.trade-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.trade-card .trade-result { font-size: 2.3rem; margin-top: 6px; }
+.trade-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; margin: 10px 0 0; padding-top: 12px; border-top: 1px solid var(--line); }
+.trade-facts dt { color: var(--muted); font-size: 0.8rem; }
+.trade-facts dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 500; }
+
+.panel.closed-list { padding: 0; overflow: hidden; }
+.trade-row { display: flex; justify-content: space-between; gap: 16px; padding: 14px 18px 14px 16px; border-bottom: 1px solid var(--line); border-left: 4px solid var(--flat); transition: background 0.2s; }
+.trade-row:last-child { border-bottom: 0; }
+.trade-row:hover { background: var(--surface-2); }
+.trade-row.edge-up { border-left-color: var(--up); }
+.trade-row.edge-down { border-left-color: var(--down); }
+.trade-row-main { display: grid; gap: 4px; min-width: 0; }
+.trade-line { font-variant-numeric: tabular-nums; }
+.trade-row-result { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+.why { margin-top: 4px; font-size: 0.88rem; }
+.why summary { cursor: pointer; color: var(--muted); list-style: none; width: fit-content; }
+.why summary::-webkit-details-marker { display: none; }
+.why summary::before { content: '\25B8'; display: inline-block; margin-right: 6px; transition: transform 0.2s; }
+.why[open] summary::before { transform: rotate(90deg); }
+.why summary:hover { color: var(--text); }
+.why p { margin: 6px 0 0; line-height: 1.5; color: #d4dade; }
 
 .footer { border-top: 1px solid var(--line); padding: 28px 0 44px; margin-top: 40px; color: var(--muted); font-size: 0.92rem; }
 .footer strong { color: var(--text); }
@@ -377,14 +407,10 @@ main { padding-top: 28px; padding-bottom: 48px; }
   .stat-value { font-size: 1.6rem; }
   .linechart .axis { font-size: 18px; }
 
-  /* Trade table turns into stacked rows */
-  .trades thead { display: none; }
-  .trades, .trades tbody, .trades tr, .trades td { display: block; width: 100%; }
-  .trades tr { padding: 12px 16px; border-bottom: 1px solid var(--line); }
-  .trades td { border: 0; padding: 3px 0; display: flex; justify-content: space-between; gap: 12px; text-align: right; }
-  .trades td::before { content: attr(data-label); color: var(--muted); font-size: 0.82rem; text-align: left; }
-  .trades td.why { display: block; text-align: left; max-width: none; min-width: 0; padding-top: 6px; }
-  .trades td.why::before { display: block; margin-bottom: 2px; }
+  /* Trades on phones */
+  .trade-card .trade-result { font-size: 2rem; }
+  .trade-row { padding: 12px 14px 12px 12px; gap: 10px; }
+  .trade-result { font-size: 1.35rem; }
 
   body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
   .tabbar {

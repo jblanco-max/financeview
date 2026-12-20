@@ -86,3 +86,11 @@ test('Pulse notes come out of demo data', () => {
   assert.ok(notes.length >= 2);
   for (const n of notes) assert.equal(typeof n.text, 'string');
 });
+
+test('trade hold time reads plainly', async () => {
+  const { formatHeld } = await import('../lib/format.js');
+  assert.equal(formatHeld(45 * 60000), '45m');
+  assert.equal(formatHeld((2 * 60 + 51) * 60000), '2h 51m');
+  assert.equal(formatHeld((28) * 3600000), '1d 4h');
+  assert.equal(formatHeld(NaN), '—');
+});
