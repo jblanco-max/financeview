@@ -17,6 +17,21 @@
       "status": "open",
       "reason": "Closed at $1,514.41, crossing above its 20-day average of $1,484.10.",
       "exitReason": ""
+    },
+    {
+      "id": "4ceb186417",
+      "bot": "Swing bot",
+      "symbol": "BTC",
+      "side": "long",
+      "size": 0.031709703,
+      "entry": 46396.000184424,
+      "exit": null,
+      "fees": 3.68,
+      "openedAt": "2026-12-20T03:04:12Z",
+      "closedAt": null,
+      "status": "open",
+      "reason": "Dropped to $46,300.00, 1.6% below its 24-hour average of $47,034.31; buying the dip.",
+      "exitReason": ""
     }
   ]
 }
