@@ -77,6 +77,21 @@
       "status": "open",
       "reason": "Dropped to $1,520.96, 1.8% below its 24-hour average of $1,549.06; buying the dip.",
       "exitReason": ""
+    },
+    {
+      "id": "8ea164aad5",
+      "bot": "Swing bot",
+      "symbol": "BTC",
+      "side": "long",
+      "size": 0.032008951,
+      "entry": 45941.455,
+      "exit": null,
+      "fees": 3.68,
+      "openedAt": "2026-12-20T22:33:09Z",
+      "closedAt": null,
+      "status": "open",
+      "reason": "Dropped to $45,918.04, 1.5% below its 24-hour average of $46,618.12; buying the dip.",
+      "exitReason": ""
     }
   ]
 }
