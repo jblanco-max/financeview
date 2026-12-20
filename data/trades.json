@@ -55,13 +55,13 @@
       "side": "long",
       "size": 0.963870769,
       "entry": 1528.901,
-      "exit": null,
-      "fees": 3.68,
+      "exit": 1549.6,
+      "fees": 7.41,
       "openedAt": "2026-12-20T14:00:43Z",
-      "closedAt": null,
-      "status": "open",
+      "closedAt": "2026-12-20T17:32:04Z",
+      "status": "closed",
       "reason": "Dropped to $1,524.47, 1.8% below its 24-hour average of $1,552.79; buying the dip.",
-      "exitReason": ""
+      "exitReason": "Bounced back to $1,550.64, at its 24-hour average of $1,549.36 and 1.4% above the buy price."
     }
   ]
 }
