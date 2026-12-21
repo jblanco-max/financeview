@@ -1,6 +1,6 @@
 import LineChart from './LineChart';
 import Term from './Term';
-import { formatHeld, formatMoney, formatPct, formatUsd, formatWhen, tone } from '@/lib/format';
+import { botLabel, formatHeld, formatMoney, formatPct, formatUsd, formatWhen, tone } from '@/lib/format';
 
 function Stat({ label, value, t, hint, term }) {
   return (
@@ -11,10 +11,10 @@ function Stat({ label, value, t, hint, term }) {
   );
 }
 
-function BotChip({ bot }) {
-  if (!bot) return null;
-  const kind = /swing/i.test(bot) ? 'swing' : /trend/i.test(bot) ? 'trend' : 'other';
-  return <span className={`bot-chip bot-${kind}`}>{bot}</span>;
+function BotChip({ bot, openedAt }) {
+  const label = botLabel(bot, openedAt);
+  if (!label) return null;
+  return <span className={`bot-chip bot-${label.kind}`}>{label.text}</span>;
 }
 
 function Why({ reason, exitReason }) {
@@ -35,7 +35,7 @@ function OpenTrade({ t, now }) {
       <div className="trade-top">
         <div className="trade-name">
           <strong>{t.symbol}</strong>
-          <BotChip bot={t.bot} />
+          <BotChip bot={t.bot} openedAt={t.openedAt} />
         </div>
         <span className="pill pill-trade-open status-pill"><span className="dot-live" />Open now</span>
       </div>
@@ -68,7 +68,7 @@ function ClosedTrade({ t }) {
         <div className="trade-name">
           <span className={`pill status-pill ${won ? 'pill-win' : 'pill-loss'}`}>{won ? 'Closed · Win' : 'Closed · Loss'}</span>
           <strong>{t.symbol}</strong>
-          <BotChip bot={t.bot} />
+          <BotChip bot={t.bot} openedAt={t.openedAt} />
         </div>
         <div className="trade-line">
           Bought {formatUsd(t.entry)} → Sold {formatUsd(t.exit)}

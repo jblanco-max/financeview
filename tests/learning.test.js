@@ -137,3 +137,11 @@ test('Experiment: kept separate, labeled, execution effect from the twin', () =>
   assert.equal(f.experiment.groups[0].executionEffectUsd, 1.5);
   assert.ok(f.experiment.groups[0].ports.every((p) => p.experimental));
 });
+
+test('New Advanced Bot label for trades opened by the round-8 bots', async () => {
+  const { botLabel } = await import('../lib/format.js');
+  assert.deepEqual(botLabel('Swing bot', '2026-12-21T16:10:35Z'), { text: 'New Advanced Bot', kind: 'new' });
+  assert.deepEqual(botLabel('Swing bot', '2026-12-21T08:18:16Z'), { text: 'Swing bot', kind: 'swing' });
+  assert.deepEqual(botLabel('Trend bot', '2026-12-20T10:00:00Z'), { text: 'Trend bot', kind: 'trend' });
+  assert.equal(botLabel(null, '2026-12-21T16:10:35Z'), null);
+});
