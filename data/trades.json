@@ -92,6 +92,21 @@
       "status": "open",
       "reason": "Dropped to $45,918.04, 1.5% below its 24-hour average of $46,618.12; buying the dip.",
       "exitReason": ""
+    },
+    {
+      "id": "281a15732d",
+      "bot": "Swing bot",
+      "symbol": "SOL",
+      "side": "long",
+      "size": 24.950597816,
+      "entry": 58.937228346,
+      "exit": null,
+      "fees": 3.68,
+      "openedAt": "2026-12-21T03:03:53Z",
+      "closedAt": null,
+      "status": "open",
+      "reason": "Dropped to $58.69, 1.7% below its 24-hour average of $59.70; buying the dip.",
+      "exitReason": ""
     }
   ]
 }
