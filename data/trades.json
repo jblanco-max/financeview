@@ -10,13 +10,13 @@
       "side": "long",
       "size": 0.953429179,
       "entry": 1542.75,
-      "exit": null,
-      "fees": 3.68,
+      "exit": 1502.2,
+      "fees": 7.26,
       "openedAt": "2026-12-19T00:56:02Z",
-      "closedAt": null,
-      "status": "open",
+      "closedAt": "2026-12-21T03:46:18Z",
+      "status": "closed",
       "reason": "Closed at $1,514.41, crossing above its 20-day average of $1,484.10.",
-      "exitReason": ""
+      "exitReason": "Closed manually at $1,502.20."
     },
     {
       "id": "4ceb186417",
@@ -70,13 +70,13 @@
       "side": "long",
       "size": 0.967920182,
       "entry": 1519.811507616,
-      "exit": null,
-      "fees": 3.68,
+      "exit": 1502.2,
+      "fees": 7.32,
       "openedAt": "2026-12-20T22:32:47Z",
-      "closedAt": null,
-      "status": "open",
+      "closedAt": "2026-12-21T03:46:18Z",
+      "status": "closed",
       "reason": "Dropped to $1,520.96, 1.8% below its 24-hour average of $1,549.06; buying the dip.",
-      "exitReason": ""
+      "exitReason": "Closed manually at $1,502.20."
     },
     {
       "id": "8ea164aad5",
@@ -85,13 +85,13 @@
       "side": "long",
       "size": 0.032008951,
       "entry": 45941.455,
-      "exit": null,
-      "fees": 3.68,
+      "exit": 45500.611936592,
+      "fees": 7.32,
       "openedAt": "2026-12-20T22:33:09Z",
-      "closedAt": null,
-      "status": "open",
+      "closedAt": "2026-12-21T03:46:18Z",
+      "status": "closed",
       "reason": "Dropped to $45,918.04, 1.5% below its 24-hour average of $46,618.12; buying the dip.",
-      "exitReason": ""
+      "exitReason": "Closed manually at $45,500.61."
     },
     {
       "id": "281a15732d",
@@ -100,13 +100,13 @@
       "side": "long",
       "size": 24.950597816,
       "entry": 58.937228346,
-      "exit": null,
-      "fees": 3.68,
+      "exit": 58.804919941,
+      "fees": 7.35,
       "openedAt": "2026-12-21T03:03:53Z",
-      "closedAt": null,
-      "status": "open",
+      "closedAt": "2026-12-21T03:46:19Z",
+      "status": "closed",
       "reason": "Dropped to $58.69, 1.7% below its 24-hour average of $59.70; buying the dip.",
-      "exitReason": ""
+      "exitReason": "Closed manually at $58.80."
     }
   ]
 }
