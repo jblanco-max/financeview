@@ -6,7 +6,9 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace as NS
 
+import broker
 import trend_bot as tb
+from fake_alpaca import FakeAlpaca
 
 NOW = datetime(2026, 12, 16, 1, 0, tzinfo=timezone.utc)
 
@@ -29,24 +31,6 @@ class FakeData:
         return NS(data={s: bars(c) for s, c in self.series.items()})
 
 
-class FakeAccount:
-    def __init__(self, prices):
-        self.prices, self.orders = prices, {}
-
-    def submit_order(self, req):
-        price = self.prices[req.symbol]
-        qty = req.qty if req.qty is not None else round(req.notional / price, 6)
-        oid = f"o{len(self.orders)}"
-        self.orders[oid] = NS(status="filled", filled_qty=qty, filled_avg_price=price, req=req)
-        return NS(id=oid)
-
-    def get_order_by_id(self, oid):
-        return self.orders[oid]
-
-    def get_open_position(self, symbol):
-        raise LookupError  # fall back to the recorded size
-
-
 FLAT = [100.0] * 20
 
 
@@ -56,13 +40,16 @@ class TrendBotTest(unittest.TestCase):
         self.journal = os.path.join(self.dir, "trades.json")
         tb.LOGFILE = os.path.join(self.dir, "bot.log")
         os.environ.pop("SITE_REPO", None)
+        broker.PENDING_FILE = os.path.join(self.dir, "pending_orders.json")
+        self.acct = FakeAlpaca({"BTC/USD": 100.0, "ETH/USD": 100.0, "SOL/USD": 100.0})
 
     def trades(self):
         with open(self.journal) as f:
             return json.load(f)["trades"]
 
     def run_bot(self, series, prices, dry=False, now=NOW):
-        acct = FakeAccount(prices)
+        acct = self.acct                     # one account across runs, like the real one
+        acct.prices.update(prices)
         tb.run(FakeData(series), acct, dry_run=dry, now=now, journal_path=self.journal)
         return acct
 

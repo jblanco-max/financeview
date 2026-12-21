@@ -4,3 +4,4 @@ heartbeat.txt
 trades.json
 keys.env
 __pycache__/
+pending_orders.json

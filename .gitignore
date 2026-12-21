@@ -1,3 +1,14 @@
 node_modules
 .next
 .vercel
+backtest/data/
+backtest/report/
+.pytest_cache/
+paper/state.json
+paper/journal.jsonl
+paper/forward.log
+paper/*.old
+paper/experiment_state.json
+backtest/models/
+__pycache__/
+*.pyc

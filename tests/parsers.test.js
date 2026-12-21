@@ -69,7 +69,8 @@ test('Sample trade log has wins and losses and a drawdown', () => {
 });
 
 test('Empty trade log gives empty stats', () => {
-  const data = JSON.parse(readFileSync(new URL('../data/trades.json', import.meta.url)));
+  // An inline empty log: data/trades.json now holds the bots' real trades.
+  const data = { mode: 'paper', sample: false, startingBalance: 10000, trades: [] };
   const log = analyzeTrades(data, {});
   assert.equal(log.rows.length, 0);
   assert.equal(log.stats.winRate, null);
@@ -93,4 +94,35 @@ test('trade hold time reads plainly', async () => {
   assert.equal(formatHeld((2 * 60 + 51) * 60000), '2h 51m');
   assert.equal(formatHeld((28) * 3600000), '1d 4h');
   assert.equal(formatHeld(NaN), '—');
+});
+
+test('Partly sold open trade counts its sold part, and fees and exposure are separate', () => {
+  // As bot/journal.py writes it: bought 10 SOL at $50 ($1.25 fee), sold 4 at $55 ($0.55 fee).
+  const data = { startingBalance: 1000, trades: [
+    { id: 'p', symbol: 'SOL', side: 'long', status: 'open', entry: 50, size: 6, originalSize: 10, fees: 1.25,
+      realizedPnl: 19.45, openedAt: '2026-12-20T00:00:00Z',
+      exits: [{ qty: 4, price: 55, fees: 0.55, at: '2026-12-20T05:00:00Z' }] },
+    { id: 'c', symbol: 'BTC', side: 'long', status: 'closed', entry: 100, exit: 110, size: 1, fees: 0.5,
+      openedAt: '2026-12-19T00:00:00Z', closedAt: '2026-12-19T06:00:00Z' },
+  ] };
+  const log = analyzeTrades(data, { SOL: 52 });
+  const s = log.stats;
+  assert.ok(Math.abs(s.netPnl - (9.5 + 19.45)) < 1e-9);          // closed + sold part
+  assert.ok(Math.abs(s.realizedFees - (0.5 + 0.55)) < 1e-9);
+  assert.ok(Math.abs(s.grossPnl - (s.netPnl + 1.05)) < 1e-9);
+  assert.ok(Math.abs(s.feesPaid - (0.5 + 0.55 + 1.25)) < 1e-9);   // includes the open buy fee
+  assert.ok(Math.abs(s.exposure - 6 * 52) < 1e-9);
+  assert.ok(Math.abs(s.unrealizedPnl - 6 * 2) < 1e-9);
+  assert.ok(s.exposurePct > 0 && s.exposurePct < 100);
+  const open = log.rows.find((r) => r.id === 'p');
+  assert.ok(Math.abs(open.pnl - (6 * 2 - 1.25 + 19.45)) < 1e-9);
+  assert.equal(s.closedCount, 1);                                  // win rate stays closed-only
+  assert.equal(log.curve.length, 3);                               // start, closed trade, partial sale
+});
+
+test('Fully closed trade from partial sales uses average exit and total size', () => {
+  const t = { id: 'x', symbol: 'SOL', side: 'long', status: 'closed', entry: 50, size: 10, exit: 53, fees: 2.5,
+    openedAt: '2026-12-20T00:00:00Z', closedAt: '2026-12-21T00:00:00Z' };
+  const log = analyzeTrades({ startingBalance: 1000, trades: [t] });
+  assert.ok(Math.abs(log.stats.netPnl - (30 - 2.5)) < 1e-9);
 });

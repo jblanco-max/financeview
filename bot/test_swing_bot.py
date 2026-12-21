@@ -6,8 +6,10 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace as NS
 
+import broker
 import swing_bot as sb
 import trend_bot as tb
+from fake_alpaca import FakeAlpaca
 
 NOW = datetime(2026, 12, 18, 18, 30, tzinfo=timezone.utc)
 
@@ -27,39 +29,21 @@ class FakeData:
         return NS(data={s: hourly(c) for s, c in self.series.items()})
 
 
-class FakeAccount:
-    def __init__(self, prices, holding=None):
-        self.prices, self.orders, self.holding = prices, {}, holding or {}
-
-    def submit_order(self, req):
-        price = self.prices[req.symbol]
-        qty = req.qty if req.qty is not None else round(req.notional / price, 6)
-        oid = f"o{len(self.orders)}"
-        self.orders[oid] = NS(status="filled", filled_qty=qty, filled_avg_price=price, req=req)
-        return NS(id=oid)
-
-    def get_order_by_id(self, oid):
-        return self.orders[oid]
-
-    def get_open_position(self, symbol):
-        if symbol not in self.holding:
-            raise LookupError(symbol)
-        qty, price = self.holding[symbol]
-        return NS(qty=str(qty), qty_available=str(qty), market_value=str(qty * price))
-
-
 class SwingTests(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()
         tb.LOGFILE = os.path.join(self.dir, "bot.log")
         self.journal = os.path.join(self.dir, "trades.json")
+        broker.PENDING_FILE = os.path.join(self.dir, "pending_orders.json")
+        self.acct = FakeAlpaca({"BTC/USD": 100, "ETH/USD": 100, "SOL/USD": 100})
 
     def trades(self):
         return json.load(open(self.journal))["trades"]
 
     def go(self, btc, price, account=None):
         data = FakeData({"BTC/USD": btc, "ETH/USD": [100] * 30, "SOL/USD": [100] * 30})
-        acct = account or FakeAccount({"BTC/USD": price, "ETH/USD": 100, "SOL/USD": 100})
+        acct = account or self.acct          # one account across runs, like the real one
+        acct.prices["BTC/USD"] = price
         sb.run(data, acct, dry_run=False, now=NOW, journal_path=self.journal)
         return acct
 
@@ -100,12 +84,12 @@ class SwingTests(unittest.TestCase):
             {"id": "t1", "bot": "Trend bot", "symbol": "BTC", "side": "long", "size": 0.02, "entry": 100.0,
              "exit": None, "fees": 0, "openedAt": "2026-12-17T00:00:00Z", "closedAt": None,
              "status": "open", "reason": "x", "exitReason": ""}]}, open(self.journal, "w"))
-        acct = FakeAccount({"BTC/USD": 97.5, "ETH/USD": 100, "SOL/USD": 100}, holding={"BTCUSD": (0.02, 97.5)})
+        acct = FakeAlpaca({"BTC/USD": 97.5, "ETH/USD": 100, "SOL/USD": 100}, holding={"BTCUSD": 0.02})
         self.go([100] * 24 + [97.5], 97.5, acct)
         self.assertEqual(len(self.trades()), 2)
 
     def test_untracked_holding_blocks_buy(self):
-        acct = FakeAccount({"BTC/USD": 97.5, "ETH/USD": 100, "SOL/USD": 100}, holding={"BTCUSD": (20, 97.5)})
+        acct = FakeAlpaca({"BTC/USD": 97.5, "ETH/USD": 100, "SOL/USD": 100}, holding={"BTCUSD": 20})
         self.go([100] * 24 + [97.5], 97.5, acct)
         self.assertEqual(self.trades(), [])
         self.assertEqual(acct.orders, {})

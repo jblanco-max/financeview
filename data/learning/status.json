@@ -1,0 +1,242 @@
+{
+ "empty": true,
+ "note": "The learning pipeline hasn't run yet. It starts with the paper forward test (start-forward-test.bat).",
+ "updated": "2026-12-21",
+ "state": "collecting data",
+ "observations": {
+  "total": 0,
+  "paper_trades": 0,
+  "refused_simulated": 0,
+  "new_since_training": 0,
+  "needed_to_train": 30,
+  "first": null,
+  "last": null
+ },
+ "next_training": {
+  "not_before": "as soon as enough observations arrive",
+  "due": false
+ },
+ "approved": {
+  "cost-aware": null,
+  "ml": null
+ },
+ "versions": [
+  {
+   "id": "20261221-034402-cost-aware-6ecc68db6b",
+   "kind": "cost-aware",
+   "model": "cost-aware",
+   "status": "candidate",
+   "created": "2026-12-21T08:44:02Z",
+   "source": "history",
+   "trained_to": "2026-12-21",
+   "checks": {
+    "min_oos_trades": false,
+    "beats_cash": false,
+    "beats_rules": true,
+    "brier_skill_positive": false
+   },
+   "walk_forward": {
+    "start_equity": 1000.0,
+    "end_equity": 1000.0,
+    "total_return_pct": 0.0,
+    "cagr_pct": 0.0,
+    "max_drawdown_pct": 0.0,
+    "trades": 0,
+    "years": 4.25,
+    "trades_per_month": 0.0,
+    "win_rate_pct": null,
+    "expectancy_usd": null,
+    "expectancy_pct": null,
+    "avg_win_pct": null,
+    "avg_loss_pct": null,
+    "breakeven_win_rate_pct": null,
+    "avg_win_usd": null,
+    "avg_loss_usd": null,
+    "profit_factor": null,
+    "max_losing_streak": 0,
+    "gross_pnl_usd": 0,
+    "gross_expectancy_pct": null,
+    "cost_per_trade_pct": null,
+    "net_pnl_usd": 0,
+    "fees_usd": 0,
+    "spread_slippage_usd": 0,
+    "fee_drag_pct": null,
+    "cost_drag_pct": null,
+    "giveback_usd": 0,
+    "giveback_pct_of_peak": null,
+    "buys_blocked": {}
+   },
+   "independent": {
+    "observations": 0,
+    "enough": false
+   }
+  },
+  {
+   "id": "20261221-034402-logistic-3cfc6fac8a",
+   "kind": "ml",
+   "model": "logistic",
+   "status": "candidate",
+   "created": "2026-12-21T08:44:02Z",
+   "source": "history",
+   "trained_to": "2026-12-21",
+   "checks": {
+    "min_oos_trades": false,
+    "beats_cash": false,
+    "beats_rules": true,
+    "brier_skill_positive": false
+   },
+   "walk_forward": {
+    "start_equity": 1000.0,
+    "end_equity": 1000.0,
+    "total_return_pct": 0.0,
+    "cagr_pct": 0.0,
+    "max_drawdown_pct": 0.0,
+    "trades": 0,
+    "years": 4.25,
+    "trades_per_month": 0.0,
+    "win_rate_pct": null,
+    "expectancy_usd": null,
+    "expectancy_pct": null,
+    "avg_win_pct": null,
+    "avg_loss_pct": null,
+    "breakeven_win_rate_pct": null,
+    "avg_win_usd": null,
+    "avg_loss_usd": null,
+    "profit_factor": null,
+    "max_losing_streak": 0,
+    "gross_pnl_usd": 0,
+    "gross_expectancy_pct": null,
+    "cost_per_trade_pct": null,
+    "net_pnl_usd": 0,
+    "fees_usd": 0,
+    "spread_slippage_usd": 0,
+    "fee_drag_pct": null,
+    "cost_drag_pct": null,
+    "giveback_usd": 0,
+    "giveback_pct_of_peak": null,
+    "buys_blocked": {}
+   },
+   "independent": {
+    "observations": 0,
+    "enough": false
+   }
+  },
+  {
+   "id": "20261221-034402-lightgbm-bd40eb9985",
+   "kind": "ml",
+   "model": "lightgbm",
+   "status": "candidate",
+   "created": "2026-12-21T08:44:02Z",
+   "source": "history",
+   "trained_to": "2026-12-21",
+   "checks": {
+    "min_oos_trades": true,
+    "beats_cash": false,
+    "beats_rules": true,
+    "brier_skill_positive": false
+   },
+   "walk_forward": {
+    "start_equity": 1000.0,
+    "end_equity": 951.84,
+    "total_return_pct": -4.82,
+    "cagr_pct": -1.15,
+    "max_drawdown_pct": 4.82,
+    "trades": 46,
+    "years": 4.25,
+    "trades_per_month": 0.9,
+    "win_rate_pct": 69.6,
+    "expectancy_usd": -1.047,
+    "expectancy_pct": -0.531,
+    "avg_win_pct": 0.81,
+    "avg_loss_pct": -3.595,
+    "breakeven_win_rate_pct": 81.6,
+    "avg_win_usd": 1.5787,
+    "avg_loss_usd": -7.0488,
+    "profit_factor": 0.512,
+    "max_losing_streak": 4,
+    "gross_pnl_usd": 14.62,
+    "gross_expectancy_pct": 0.168,
+    "cost_per_trade_pct": 0.699,
+    "net_pnl_usd": -48.16,
+    "fees_usd": 44.85,
+    "spread_slippage_usd": 17.94,
+    "fee_drag_pct": 306.7,
+    "cost_drag_pct": 429.4,
+    "giveback_usd": 30.9,
+    "giveback_pct_of_peak": 56.7,
+    "buys_blocked": {}
+   },
+   "independent": {
+    "observations": 0,
+    "enough": false
+   }
+  },
+  {
+   "id": "20261221-034403-xgboost-3a1aedb9a0",
+   "kind": "ml",
+   "model": "xgboost",
+   "status": "candidate",
+   "created": "2026-12-21T08:44:03Z",
+   "source": "history",
+   "trained_to": "2026-12-21",
+   "checks": {
+    "min_oos_trades": false,
+    "beats_cash": true,
+    "beats_rules": true,
+    "brier_skill_positive": false
+   },
+   "walk_forward": {
+    "start_equity": 1000.0,
+    "end_equity": 1002.42,
+    "total_return_pct": 0.24,
+    "cagr_pct": 0.06,
+    "max_drawdown_pct": 2.95,
+    "trades": 29,
+    "years": 4.25,
+    "trades_per_month": 0.57,
+    "win_rate_pct": 75.9,
+    "expectancy_usd": 0.0834,
+    "expectancy_pct": 0.046,
+    "avg_win_pct": 0.892,
+    "avg_loss_pct": -2.615,
+    "breakeven_win_rate_pct": 74.6,
+    "avg_win_usd": 1.7931,
+    "avg_loss_usd": -5.2901,
+    "profit_factor": 1.065,
+    "max_losing_streak": 2,
+    "gross_pnl_usd": 43.38,
+    "gross_expectancy_pct": 0.748,
+    "cost_per_trade_pct": 0.703,
+    "net_pnl_usd": 2.42,
+    "fees_usd": 29.29,
+    "spread_slippage_usd": 11.68,
+    "fee_drag_pct": 67.5,
+    "cost_drag_pct": 94.4,
+    "giveback_usd": 14.12,
+    "giveback_pct_of_peak": 31.9,
+    "buys_blocked": {}
+   },
+   "independent": {
+    "observations": 0,
+    "enough": false
+   }
+  }
+ ],
+ "history": {
+  "BTC/USD": {
+   "candles": 52306,
+   "first": "2021-01-01",
+   "last": "2026-12-21"
+  },
+  "ETH/USD": {
+   "candles": 52304,
+   "first": "2021-01-01",
+   "last": "2026-12-21"
+  },
+  "SOL/USD": {
+   "candles": 42224,
+   "first": "2021-01-01",
+   "last": "2026-12-21"
+  }
+ }
+}

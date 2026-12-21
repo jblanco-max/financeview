@@ -8,6 +8,9 @@ import tempfile
 import uuid
 from datetime import datetime, timezone
 
+FEE_TOLERANCE = 0.006   # same as broker.py: a gap this small is fee dust
+DUST_USD = 1.0
+
 # Site symbols (lib/symbols.js keys). Alpaca crypto uses "BTC/USD" style names.
 ALPACA_TO_SITE = {"BTC/USD": "BTC", "ETH/USD": "ETH", "SOL/USD": "SOL"}
 SITE_SYMBOLS = {"BTC", "ETH", "SOL", "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA"}
@@ -41,35 +44,76 @@ class TradeJournal:
                          "startingBalance": starting_balance, "trades": []}
             self.save()
 
-    def open_trade(self, broker_symbol, side, size, entry, reason, bot, fees=0.0):
+    def open_trade(self, broker_symbol, side, size, entry, reason, bot, fees=0.0,
+                   fees_estimated=False, order_id=None, trade_id=None):
         trade = {
-            "id": uuid.uuid4().hex[:10],
+            "id": trade_id or uuid.uuid4().hex[:10],
             "bot": bot,
             "symbol": site_symbol(broker_symbol),
             "side": side,                 # "long" or "short"
-            "size": float(size),          # coins or shares actually filled
+            "size": float(size),          # coins held now (after any partial sells)
             "entry": float(entry),        # average fill price
-            "exit": None,
+            "exit": None,                 # average sell price once fully closed
             "fees": round(float(fees), 2),
             "openedAt": now_iso(),
             "closedAt": None,
             "status": "open",
             "reason": reason,             # one plain sentence: why it opened
             "exitReason": "",
+            "originalSize": float(size),
+            "entryOrderId": order_id,     # our client order id at Alpaca
+            "exits": [],                  # every sell, including partial ones
         }
+        if fees_estimated:
+            trade["feesEstimated"] = True
         self.data["trades"].append(trade)
         self.save()
         return trade["id"]
 
-    def close_trade(self, trade_id, exit_price, exit_reason, fees=0.0):
+    def record_exit(self, trade_id, qty, price, exit_reason, fees=0.0, fees_estimated=False,
+                    order_id=None):
+        """Records a sell of qty coins. The trade closes only when what's left is fee dust;
+        otherwise it stays open with the smaller size, and realizedPnl shows what the
+        sold part made so far."""
         t = self._find(trade_id)
-        t["exit"] = float(exit_price)
-        t["fees"] = round(t["fees"] + float(fees), 2)
-        t["closedAt"] = now_iso()
-        t["status"] = "closed"
-        t["exitReason"] = exit_reason
+        if t["status"] != "open":
+            raise ValueError(f"trade {trade_id} is already closed")
+        qty, price = float(qty), float(price)
+        t.setdefault("originalSize", t["size"])
+        t.setdefault("exits", [])
+        entry_fees = t.setdefault("entryFees", t["fees"])
+        t["exits"].append({"qty": qty, "price": price, "fees": round(float(fees), 2),
+                           "at": now_iso(), "orderId": order_id, "reason": exit_reason,
+                           **({"feesEstimated": True} if fees_estimated else {})})
+        if fees_estimated:
+            t["feesEstimated"] = True
+        sold = sum(e["qty"] for e in t["exits"])
+        exit_fees = sum(e["fees"] for e in t["exits"])
+        remaining = t["size"] - qty
+        dust = max(t["originalSize"] * FEE_TOLERANCE, DUST_USD / price)
+        if remaining <= dust:
+            # Fully closed. size becomes the coins sold and exit their average price,
+            # so the site's (exit - entry) * size - fees is the real profit.
+            t["size"] = sold
+            t["exit"] = sum(e["qty"] * e["price"] for e in t["exits"]) / sold
+            t["fees"] = round(entry_fees + exit_fees, 2)
+            t["closedAt"] = now_iso()
+            t["status"] = "closed"
+            t["exitReason"] = exit_reason
+            t.pop("realizedPnl", None)
+            if remaining > 1e-12:
+                t["dustLeft"] = remaining
+        else:
+            t["size"] = remaining
+            t["realizedPnl"] = round(sum((e["price"] - t["entry"]) * e["qty"] for e in t["exits"])
+                                     - exit_fees, 2)
         self.save()
         return t
+
+    def close_trade(self, trade_id, exit_price, exit_reason, fees=0.0):
+        """Closes the whole trade at one price (kept for older callers)."""
+        t = self._find(trade_id)
+        return self.record_exit(trade_id, t["size"], exit_price, exit_reason, fees)
 
     def open_trades(self):
         return [t for t in self.data["trades"] if t["status"] == "open"]

@@ -43,6 +43,11 @@ function OpenTrade({ t, now }) {
         {formatMoney(t.pnl)} <span className="small">{formatPct(t.pnlPct)}</span>
       </div>
       <div className="muted small">Result so far, at the live price. Changes until the bot sells.</div>
+      {t.exits && t.exits.length > 0 && (
+        <div className="muted small">
+          Part already sold ({t.exits.length} sale{t.exits.length > 1 ? 's' : ''}): {formatMoney(t.realizedPart)} locked in, counted in the stats.
+        </div>
+      )}
       <dl className="trade-facts">
         <div><dt>Bought at</dt><dd>{formatUsd(t.entry)}</dd></div>
         <div><dt>Price now</dt><dd>{formatUsd(t.exitUsed)}</dd></div>
@@ -108,7 +113,10 @@ export default function TradeLog({ log }) {
       )}
 
       <div className="stats" data-reveal>
-        <Stat term="netResult" label="Net result" value={formatMoney(s.netPnl)} t={tone(s.netPnl)} hint="Profit or loss on closed trades, after fees" />
+        <Stat term="netResult" label="Net result" value={formatMoney(s.netPnl)} t={tone(s.netPnl)} hint="Profit or loss on everything sold, after fees" />
+        <Stat label="Gross profit" value={formatMoney(s.grossPnl)} t={tone(s.grossPnl)} hint="Profit on everything sold, before fees" />
+        <Stat label="Fees paid" value={formatUsd(s.feesPaid)} t={s.feesPaid ? 'down' : ''} hint={`${formatUsd(s.realizedFees)} on sold trades, the rest on buys still open`} />
+        <Stat label="In the market now" value={formatUsd(s.exposure)} hint={s.exposurePct === null ? 'Value of open positions' : `${s.exposurePct.toFixed(0)}% of the account, at live prices`} />
         <Stat term="returnPct" label="Return" value={formatPct(s.returnPct)} t={tone(s.returnPct)} hint={`On a starting balance of ${formatUsd(log.startingBalance)}`} />
         <Stat term="winRate" label="Win rate" value={s.winRate === null ? '—' : `${s.winRate.toFixed(0)}%`} hint={`${s.wins} wins, ${s.losses} losses`} />
         <Stat term="worstDrop" label="Worst drop" value={s.maxDrawdown ? `−${formatUsd(s.maxDrawdown)}` : '$0.00'} t={s.maxDrawdown ? 'down' : ''} hint={`Biggest fall from a high point: ${formatPct(-s.maxDrawdownPct)}`} />
@@ -122,7 +130,7 @@ export default function TradeLog({ log }) {
         <div className="group-head">
           <h3>Open now <span className="count">{open.length}</span></h3>
           {open.length > 0 && (
-            <span className={`small ${tone(openPnl)}`}>{formatMoney(openPnl)} so far, not counted in the stats yet</span>
+            <span className={`small ${tone(openPnl)}`}>{formatMoney(openPnl)} so far; the unsold part is not counted in the stats yet</span>
           )}
         </div>
         {open.length ? (
@@ -151,7 +159,7 @@ export default function TradeLog({ log }) {
       <div className="panel" data-reveal>
         <div className="group-head">
           <h3>Account balance over time</h3>
-          <span className="muted small">Closed trades only · dashed line is the starting balance</span>
+          <span className="muted small">Sold trades only · dashed line is the starting balance</span>
         </div>
         <LineChart points={log.curve} tone={tone(s.netPnl)} label="Balance" baseline={log.startingBalance} />
       </div>

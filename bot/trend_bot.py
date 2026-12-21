@@ -5,7 +5,9 @@ Rule, checked once a day on finished daily candles:
     (yesterday it closed at or below the average, today above it).
   - Sell when it closes below its 20-day average,
     or when it closes 8% or more below the buy price (safety stop).
-Each buy is a fixed dollar amount. One position per coin at most.
+  - Between daily closes, live_bots.py also sells on the same 8% stop using live prices.
+Each buy is a set dollar amount (keys.env: TREND_TRADE_DOLLARS). One position per coin at most.
+Orders go through broker.py, which prevents double orders and partial-sell mix-ups.
 
 Every trade is written to trades.json in the site's format and, if
 SITE_REPO is set, pushed so the site's trade log updates.
@@ -15,10 +17,11 @@ Run:   python trend_bot.py --dry-run   (shows what it would do, no orders)
 """
 import argparse
 import os
-import time
 from datetime import datetime, timedelta, timezone
 
+import broker
 import env_file
+from broker import FEE_RATE  # noqa: F401  (older code reads tb.FEE_RATE)
 from journal import TradeJournal, site_symbol
 from publish import publish
 
@@ -27,16 +30,14 @@ env_file.load()
 # ---- Settings you may want to change ----
 SYMBOLS = ["BTC/USD", "ETH/USD", "SOL/USD"]
 AVG_DAYS = 20
-DOLLARS_PER_TRADE = 1500      # trend bot + swing bot, 3 coins each x $1,500, stays under the site's $10,000
-STOP_LOSS_PCT = 8
-FEE_RATE = 0.0025             # estimate: Alpaca's lowest crypto taker fee
+DOLLARS_PER_TRADE = 1500      # default; set TREND_TRADE_DOLLARS or TREND_TRADE_PCT_OF_EQUITY in keys.env
+STOP_LOSS_PCT = 8             # checked on live prices by live_bots.py, and on each daily close
 BOT_NAME = "Trend bot"
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 # In the cloud these point at the site's own data/trades.json; on a PC they stay next to this file.
 JOURNAL = os.environ.get("TRADES_FILE") or os.path.join(HERE, "trades.json")
 LOGFILE = os.environ.get("BOT_LOG") or os.path.join(HERE, "bot.log")
-MIN_POSITION_USD = 50       # smaller leftovers (fee dust) don't count as holding a coin
 
 
 def log(msg):
@@ -84,50 +85,33 @@ def decide(name, closes, open_trade, avg_days=AVG_DAYS, stop_pct=STOP_LOSS_PCT):
     return "hold", f"{name}: no new cross, close {money(close)} is {side} average {money(avg)}."
 
 
-def wait_for_fill(trading, order_id):
-    for _ in range(30):
-        o = trading.get_order_by_id(order_id)
-        if str(getattr(o.status, "value", o.status)) == "filled":
-            return float(o.filled_qty), float(o.filled_avg_price)
-        time.sleep(2)
-    raise RuntimeError(f"order {order_id} not filled after 60 seconds")
+def stop_hit(open_trade, price, stop_pct=STOP_LOSS_PCT):
+    """Safety stop on any price, including a live one between daily closes."""
+    return price <= open_trade["entry"] * (1 - stop_pct / 100)
 
 
-def market(trading, symbol, side, qty=None, notional=None):
-    from alpaca.trading.enums import OrderSide, TimeInForce
-    from alpaca.trading.requests import MarketOrderRequest
-    req = MarketOrderRequest(symbol=symbol, qty=qty, notional=notional,
-                             side=OrderSide.BUY if side == "buy" else OrderSide.SELL,
-                             time_in_force=TimeInForce.GTC)
-    return wait_for_fill(trading, trading.submit_order(req).id)
-
-
-def logged_qty(journal, name):
-    """How much of this coin the trade log says all bots hold right now."""
-    return sum(t["size"] for t in journal.open_trades() if t["symbol"] == name)
-
-
-def account_holds(trading, symbol, logged=0.0):
-    """True if the Alpaca account holds more of this coin than the trade log accounts for.
-    Stops a double buy if a trade was placed but never made it into the log."""
+def trade_on(trading, journal, book, sym, action, reason, open_trade):
+    """Places one order the safe way (see broker.py). Returns True if the trade log changed."""
+    name = site_symbol(sym)
     try:
-        pos = trading.get_open_position(symbol.replace("/", ""))
-        qty, value = float(pos.qty), float(pos.market_value)
-    except Exception:
-        return False
-    if qty <= 0:
-        return False
-    untracked_value = (qty - logged) * (value / qty)
-    return untracked_value >= MIN_POSITION_USD
-
-
-def held_qty(trading, symbol, recorded):
-    """Sell no more than the account actually holds (fees can trim it)."""
-    try:
-        pos = trading.get_open_position(symbol.replace("/", ""))
-        return min(recorded, float(pos.qty_available))
-    except Exception:
-        return recorded
+        if action == "buy":
+            recon = broker.reconcile(trading, journal, book, sym)
+            if not recon.can_buy:
+                log(f"  skipped: {recon.note}")
+                return False
+            dollars, note = broker.trade_dollars(trading, "TREND_TRADE", DOLLARS_PER_TRADE, sym, book)
+            if not dollars:
+                log(f"  skipped {name}: {note}")
+                return False
+            if note:
+                log(f"  size {note}")
+            return broker.buy(trading, journal, book, BOT_NAME, sym, dollars, reason)
+        return broker.sell(trading, journal, book, open_trade, sym, reason)
+    except broker.BrokerUnavailable as err:
+        log(f"  skipped {name}: {err}. Nothing traded; will try again next check.")
+    except broker.DuplicateOrder as err:
+        log(f"  skipped {name}: {err}.")
+    return False
 
 
 def run(data_client, trading=None, dry_run=True, now=None, journal_path=JOURNAL):
@@ -136,9 +120,12 @@ def run(data_client, trading=None, dry_run=True, now=None, journal_path=JOURNAL)
 
     now = now or datetime.now(timezone.utc)
     journal = TradeJournal(journal_path)
+    book = broker.OrderBook()
+    changed = False
+    if not dry_run:
+        changed = broker.resolve_all(trading, journal, book)   # finish anything a restart cut off
     bars = data_client.get_crypto_bars(CryptoBarsRequest(
         symbol_or_symbols=SYMBOLS, timeframe=TimeFrame.Day, start=now - timedelta(days=60)))
-    changed = False
 
     for sym in SYMBOLS:
         name = site_symbol(sym)
@@ -150,19 +137,7 @@ def run(data_client, trading=None, dry_run=True, now=None, journal_path=JOURNAL)
         if dry_run or action == "hold":
             continue
 
-        if action == "buy" and account_holds(trading, sym, logged_qty(journal, name)):
-            log(f"  skipped: the account already holds {name}, but the trade log has no open trade for it")
-            continue
-        if action == "buy":
-            qty, price = market(trading, sym, "buy", notional=DOLLARS_PER_TRADE)
-            journal.open_trade(sym, "long", qty, price, reason=reason, bot=BOT_NAME,
-                               fees=qty * price * FEE_RATE)
-            log(f"  bought {qty} {name} at {money(price)}")
-        else:
-            qty, price = market(trading, sym, "sell", qty=held_qty(trading, sym, open_trade["size"]))
-            journal.close_trade(open_trade["id"], price, exit_reason=reason, fees=qty * price * FEE_RATE)
-            log(f"  sold {qty} {name} at {money(price)}")
-        changed = True
+        changed = trade_on(trading, journal, book, sym, action, reason, open_trade) or changed
 
     # Publish on every run, not only after a trade, so a push that failed
     # earlier (PC offline, GitHub sign-in expired) is retried the next day.

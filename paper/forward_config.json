@@ -1,0 +1,71 @@
+{
+ "set_up_at": "2026-12-21T08:44:05Z",
+ "started_at": null,
+ "started_ts": null,
+ "balances": [
+  1000.0,
+  100.0
+ ],
+ "costs": {
+  "fee": 0.0025,
+  "spread_bps": 10.0,
+  "slippage_bps": 5.0,
+  "min_entry_usd": 10.0,
+  "max_trade_pct": 20.0,
+  "max_coin_pct": 30.0,
+  "max_total_pct": 60.0,
+  "maker_fee": 0.0015,
+  "limit_entries": false,
+  "limit_targets": false,
+  "trade_through_bps": 5.0,
+  "delay_bars": 0,
+  "order_ttl_bars": 1,
+  "full_fill_bps": 0.0,
+  "min_fill_fraction": 0.1,
+  "miss_prob": 0.0,
+  "extra_adverse_bps": 0.0,
+  "qty_step": {},
+  "min_qty": {}
+ },
+ "partial": false,
+ "swing_rules": {
+  "dip": 1.5,
+  "tp": 2.0,
+  "sl": 4.0,
+  "min_gain": 0.6,
+  "trail": 0.0,
+  "regime": "none",
+  "confirm": false,
+  "cooldown_bars": 1,
+  "max_hours": 0,
+  "dollars": 1500.0,
+  "pct_of_equity": 0.0
+ },
+ "trend_rules": {
+  "avg_days": 20,
+  "sl": 8.0,
+  "trail": 0.0,
+  "regime": "none",
+  "confirm_days": 1,
+  "live_stop": true,
+  "dollars": 1500.0,
+  "pct_of_equity": 0.0
+ },
+ "models": {
+  "cost-aware": {
+   "version": "20261221-034402-cost-aware-6ecc68db6b",
+   "status": "candidate",
+   "experimental": true
+  },
+  "ml": {
+   "version": "20261221-034403-xgboost-3a1aedb9a0",
+   "status": "candidate",
+   "experimental": true
+  }
+ },
+ "target_days": [
+  60,
+  90
+ ],
+ "code_version": "fb31495"
+}
