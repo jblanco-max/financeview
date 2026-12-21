@@ -53,7 +53,7 @@ export default async function Home() {
             <a href="#markets">Markets</a>
             <a href="#insights">Insights</a>
             <a href="#trades">Trade log</a>
-            <a href="/learning">Learning</a>
+            <a href="/learning" className="nav-keep">Learning</a>
           </nav>
           <div className="status">
             <MarketStatus />

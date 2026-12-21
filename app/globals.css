@@ -365,7 +365,7 @@ main { padding-top: 28px; padding-bottom: 48px; }
 .tabbar { display: none; }
 
 @media (max-width: 900px) {
-  .nav { display: none; }
+  .nav a:not(.nav-keep) { display: none; }  /* phones: keep only the link to the Learning page */
   .rings { grid-template-columns: 1fr 1fr; }
   .rings .ring-lg { grid-column: 1 / -1; }
   .stats { grid-template-columns: repeat(2, 1fr); }
