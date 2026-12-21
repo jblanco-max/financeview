@@ -107,6 +107,36 @@
       "status": "closed",
       "reason": "Dropped to $58.69, 1.7% below its 24-hour average of $59.70; buying the dip.",
       "exitReason": "Closed manually at $58.80."
+    },
+    {
+      "id": "3187c94a39",
+      "bot": "Swing bot",
+      "symbol": "BTC",
+      "side": "long",
+      "size": 0.032297189,
+      "entry": 45550.21,
+      "exit": null,
+      "fees": 3.68,
+      "openedAt": "2026-12-21T03:56:31Z",
+      "closedAt": null,
+      "status": "open",
+      "reason": "Dropped to $45,540.53, 1.9% below its 24-hour average of $46,419.66; buying the dip.",
+      "exitReason": ""
+    },
+    {
+      "id": "76c4b3d18d",
+      "bot": "Swing bot",
+      "symbol": "ETH",
+      "side": "long",
+      "size": 0.977992814,
+      "entry": 1504.1,
+      "exit": null,
+      "fees": 3.68,
+      "openedAt": "2026-12-21T03:56:33Z",
+      "closedAt": null,
+      "status": "open",
+      "reason": "Dropped to $1,504.00, 2.4% below its 24-hour average of $1,540.91; buying the dip.",
+      "exitReason": ""
     }
   ]
 }
