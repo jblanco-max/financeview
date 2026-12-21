@@ -1,14 +1,11 @@
 {
- "updated": "2026-12-21T08:44:15Z",
+ "updated": "2026-12-21T09:51:28Z",
  "set_up_at": "2026-12-21T08:44:05Z",
- "started_at": null,
- "clock_running": false,
- "waiting_for": [
-  "no live price for ETH/USD",
-  "no live price for SOL/USD"
- ],
+ "started_at": "2026-12-21T09:00:25Z",
+ "clock_running": true,
+ "waiting_for": [],
  "partial": false,
- "days_running": 0.0,
+ "days_running": 0.04,
  "target_days": [
   60,
   90
@@ -61,7 +58,12 @@
    "by_condition": {},
    "calibration_points": 0,
    "calibration": [],
-   "curve": [],
+   "curve": [
+    [
+     1797843600,
+     1000.0
+    ]
+   ],
    "recent_trades": []
   },
   {
@@ -94,7 +96,12 @@
    "by_condition": {},
    "calibration_points": 0,
    "calibration": [],
-   "curve": [],
+   "curve": [
+    [
+     1797843600,
+     1000.0
+    ]
+   ],
    "recent_trades": []
   },
   {
@@ -131,7 +138,12 @@
    "by_condition": {},
    "calibration_points": 0,
    "calibration": [],
-   "curve": [],
+   "curve": [
+    [
+     1797843600,
+     1000.0
+    ]
+   ],
    "recent_trades": []
   },
   {
@@ -168,7 +180,12 @@
    "by_condition": {},
    "calibration_points": 0,
    "calibration": [],
-   "curve": [],
+   "curve": [
+    [
+     1797843600,
+     1000.0
+    ]
+   ],
    "recent_trades": []
   },
   {
@@ -201,7 +218,12 @@
    "by_condition": {},
    "calibration_points": 0,
    "calibration": [],
-   "curve": [],
+   "curve": [
+    [
+     1797843600,
+     100.0
+    ]
+   ],
    "recent_trades": []
   },
   {
@@ -234,7 +256,12 @@
    "by_condition": {},
    "calibration_points": 0,
    "calibration": [],
-   "curve": [],
+   "curve": [
+    [
+     1797843600,
+     100.0
+    ]
+   ],
    "recent_trades": []
   },
   {
@@ -271,7 +298,12 @@
    "by_condition": {},
    "calibration_points": 0,
    "calibration": [],
-   "curve": [],
+   "curve": [
+    [
+     1797843600,
+     100.0
+    ]
+   ],
    "recent_trades": []
   },
   {
@@ -308,7 +340,12 @@
    "by_condition": {},
    "calibration_points": 0,
    "calibration": [],
-   "curve": [],
+   "curve": [
+    [
+     1797843600,
+     100.0
+    ]
+   ],
    "recent_trades": []
   }
  ],
@@ -330,13 +367,10 @@
    "extra_adverse_bps": 2.0
   },
   "set_up_at": "2026-12-21T08:44:07Z",
-  "started_at": null,
-  "clock_running": false,
-  "days_running": 0.0,
-  "waiting_for": [
-   "no live price for ETH/USD",
-   "no live price for SOL/USD"
-  ],
+  "started_at": "2026-12-21T09:00:25Z",
+  "clock_running": true,
+  "days_running": 0.04,
+  "waiting_for": [],
   "portfolios": [
    {
     "name": "XGBoost limit orders",
@@ -364,7 +398,12 @@
     "working_orders": 0,
     "refused": 0,
     "open": 0,
-    "curve": [],
+    "curve": [
+     [
+      1797843600,
+      1000.0
+     ]
+    ],
     "recent_trades": []
    },
    {
@@ -386,7 +425,12 @@
     "working_orders": 0,
     "refused": 0,
     "open": 0,
-    "curve": [],
+    "curve": [
+     [
+      1797843600,
+      1000.0
+     ]
+    ],
     "recent_trades": []
    },
    {
@@ -415,7 +459,12 @@
     "working_orders": 0,
     "refused": 0,
     "open": 0,
-    "curve": [],
+    "curve": [
+     [
+      1797843600,
+      100.0
+     ]
+    ],
     "recent_trades": []
    },
    {
@@ -437,7 +486,12 @@
     "working_orders": 0,
     "refused": 0,
     "open": 0,
-    "curve": [],
+    "curve": [
+     [
+      1797843600,
+      100.0
+     ]
+    ],
     "recent_trades": []
    }
   ]
