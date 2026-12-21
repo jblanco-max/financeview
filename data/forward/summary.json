@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-21T21:18:38Z",
+ "updated": "2026-12-21T21:50:00Z",
  "set_up_at": "2026-12-21T08:44:05Z",
  "started_at": "2026-12-21T09:00:25Z",
  "clock_running": true,
  "waiting_for": [],
  "partial": false,
- "days_running": 0.51,
+ "days_running": 0.53,
  "target_days": [
   60,
   90
@@ -689,7 +689,7 @@
   "set_up_at": "2026-12-21T08:44:07Z",
   "started_at": "2026-12-21T09:00:25Z",
   "clock_running": true,
-  "days_running": 0.51,
+  "days_running": 0.53,
   "waiting_for": [],
   "portfolios": [
    {
