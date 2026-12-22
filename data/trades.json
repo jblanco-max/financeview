@@ -10,16 +10,26 @@
       "side": "long",
       "size": 25.748846141,
       "entry": 57.001803408,
-      "exit": null,
-      "fees": 3.68,
+      "exit": 57.62079893,
+      "fees": 7.4,
       "openedAt": "2026-12-22T05:28:44Z",
-      "closedAt": null,
-      "status": "open",
+      "closedAt": "2026-12-22T09:28:46Z",
+      "status": "closed",
       "reason": "Dropped to $56.91, 1.6% below its 24-hour average of $57.85; buying the dip.",
-      "exitReason": "",
+      "exitReason": "Bounced back to $57.66, at its 24-hour average of $57.53 and 1.2% above the buy price.",
       "originalSize": 25.748846141,
       "entryOrderId": "swing-SOLUSD-buy-f2cf4f656ef7",
-      "exits": []
+      "exits": [
+        {
+          "qty": 25.748846141,
+          "price": 57.62079893,
+          "fees": 3.72,
+          "at": "2026-12-22T09:28:46Z",
+          "orderId": "swing-SOLUSD-sell-ffe7a7aba620",
+          "reason": "Bounced back to $57.66, at its 24-hour average of $57.53 and 1.2% above the buy price."
+        }
+      ],
+      "entryFees": 3.68
     },
     {
       "id": "3ff91ff1e7",
