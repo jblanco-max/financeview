@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-22T23:00:02Z",
+ "updated": "2026-12-22T23:30:07Z",
  "set_up_at": "2026-12-21T08:44:05Z",
  "started_at": "2026-12-21T09:00:25Z",
  "clock_running": true,
  "waiting_for": [],
  "partial": false,
- "days_running": 1.58,
+ "days_running": 1.6,
  "target_days": [
   60,
   90
@@ -37,7 +37,7 @@
    "equity": 1002.5,
    "return_pct": 0.25,
    "cash": 1002.5,
-   "trades_per_month": 38.46,
+   "trades_per_month": 37.96,
    "annualized_return_pct": null,
    "trades": 2,
    "wins": 2,
@@ -1358,7 +1358,7 @@
    "equity": 100.25,
    "return_pct": 0.25,
    "cash": 100.25,
-   "trades_per_month": 38.46,
+   "trades_per_month": 37.96,
    "annualized_return_pct": null,
    "trades": 2,
    "wins": 2,
@@ -2691,7 +2691,7 @@
   "set_up_at": "2026-12-21T08:44:07Z",
   "started_at": "2026-12-21T09:00:25Z",
   "clock_running": true,
-  "days_running": 1.58,
+  "days_running": 1.6,
   "waiting_for": [],
   "portfolios": [
    {
