@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-22T15:28:04Z",
+ "updated": "2026-12-22T15:58:09Z",
  "set_up_at": "2026-12-21T08:44:05Z",
  "started_at": "2026-12-21T09:00:25Z",
  "clock_running": true,
  "waiting_for": [],
  "partial": false,
- "days_running": 1.27,
+ "days_running": 1.29,
  "target_days": [
   60,
   90
@@ -34,10 +34,10 @@
    "kind": "swing",
    "disabled": null,
    "model": null,
-   "equity": 1002.22,
-   "return_pct": 0.22,
+   "equity": 1002.71,
+   "return_pct": 0.27,
    "cash": 801.36,
-   "trades_per_month": 23.98,
+   "trades_per_month": 23.6,
    "annualized_return_pct": null,
    "trades": 1,
    "wins": 1,
@@ -50,8 +50,8 @@
     {
      "coin": "ETH/USD",
      "entry": 1459.74,
-     "price": 1472.2,
-     "pnl_usd": 1.0,
+     "price": 1475.853,
+     "pnl_usd": 1.5,
      "opened": "2026-12-22T05:37:29Z"
     }
    ],
@@ -1151,10 +1151,10 @@
    "kind": "swing",
    "disabled": null,
    "model": null,
-   "equity": 100.22,
-   "return_pct": 0.22,
+   "equity": 100.27,
+   "return_pct": 0.27,
    "cash": 80.14,
-   "trades_per_month": 23.98,
+   "trades_per_month": 23.6,
    "annualized_return_pct": null,
    "trades": 1,
    "wins": 1,
@@ -1167,8 +1167,8 @@
     {
      "coin": "ETH/USD",
      "entry": 1459.74,
-     "price": 1472.2,
-     "pnl_usd": 0.1,
+     "price": 1475.853,
+     "pnl_usd": 0.15,
      "opened": "2026-12-22T05:37:29Z"
     }
    ],
@@ -2283,7 +2283,7 @@
   "set_up_at": "2026-12-21T08:44:07Z",
   "started_at": "2026-12-21T09:00:25Z",
   "clock_running": true,
-  "days_running": 1.27,
+  "days_running": 1.29,
   "waiting_for": [],
   "portfolios": [
    {
