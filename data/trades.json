@@ -102,16 +102,26 @@
       "side": "long",
       "size": 0.987154619,
       "entry": 1486.77,
-      "exit": null,
-      "fees": 3.68,
+      "exit": 1516.244777506,
+      "fees": 7.43,
       "openedAt": "2026-12-23T14:35:17Z",
-      "closedAt": null,
-      "status": "open",
+      "closedAt": "2026-12-23T20:25:16Z",
+      "status": "closed",
       "reason": "Dropped to $1,487.19, 1.7% below its 24-hour average of $1,512.16; buying the dip.",
-      "exitReason": "",
+      "exitReason": "Rose to $1,517.15, 2.0% above the $1,486.77 buy price; taking profit.",
       "originalSize": 0.987154619,
       "entryOrderId": "swing-ETHUSD-buy-df2c4c79314c",
-      "exits": []
+      "exits": [
+        {
+          "qty": 0.987154619,
+          "price": 1516.244777506,
+          "fees": 3.75,
+          "at": "2026-12-23T20:25:16Z",
+          "orderId": "swing-ETHUSD-sell-d46d71d50b8a",
+          "reason": "Rose to $1,517.15, 2.0% above the $1,486.77 buy price; taking profit."
+        }
+      ],
+      "entryFees": 3.68
     },
     {
       "id": "7689bcca55",
