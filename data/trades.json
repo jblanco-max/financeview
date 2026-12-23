@@ -94,6 +94,24 @@
       "originalSize": 24.322417675,
       "entryOrderId": "trend-SOLUSD-buy-8ccef97fe8c9",
       "exits": []
+    },
+    {
+      "id": "0fc7e9bcee",
+      "bot": "Swing bot",
+      "symbol": "ETH",
+      "side": "long",
+      "size": 0.987154619,
+      "entry": 1486.77,
+      "exit": null,
+      "fees": 3.68,
+      "openedAt": "2026-12-23T14:35:17Z",
+      "closedAt": null,
+      "status": "open",
+      "reason": "Dropped to $1,487.19, 1.7% below its 24-hour average of $1,512.16; buying the dip.",
+      "exitReason": "",
+      "originalSize": 0.987154619,
+      "entryOrderId": "swing-ETHUSD-buy-df2c4c79314c",
+      "exits": []
     }
   ]
 }
