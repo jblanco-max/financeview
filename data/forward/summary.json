@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-23T21:06:06Z",
+ "updated": "2026-12-23T21:36:12Z",
  "set_up_at": "2026-12-21T08:44:05Z",
  "started_at": "2026-12-21T09:00:25Z",
  "clock_running": true,
  "waiting_for": [],
  "partial": false,
- "days_running": 2.5,
+ "days_running": 2.52,
  "target_days": [
   60,
   90
@@ -37,7 +37,7 @@
    "equity": 1008.51,
    "return_pct": 0.85,
    "cash": 1008.51,
-   "trades_per_month": 48.63,
+   "trades_per_month": 48.22,
    "annualized_return_pct": null,
    "trades": 4,
    "wins": 4,
@@ -394,8 +394,8 @@
    "kind": "trend",
    "disabled": null,
    "model": null,
-   "equity": 990.82,
-   "return_pct": -0.92,
+   "equity": 988.88,
+   "return_pct": -1.11,
    "cash": 600.11,
    "trades_per_month": 0.0,
    "annualized_return_pct": null,
@@ -410,15 +410,15 @@
     {
      "coin": "BTC/USD",
      "entry": 48028.51,
-     "price": 47079.67,
-     "pnl_usd": -4.64,
+     "price": 46913.163,
+     "pnl_usd": -5.33,
      "opened": "2026-12-23T00:00:13Z"
     },
     {
      "coin": "SOL/USD",
      "entry": 60.4,
-     "price": 59.235,
-     "pnl_usd": -4.54,
+     "price": 58.855,
+     "pnl_usd": -5.79,
      "opened": "2026-12-23T00:01:53Z"
     }
    ],
@@ -1989,7 +1989,7 @@
    "equity": 100.85,
    "return_pct": 0.85,
    "cash": 100.85,
-   "trades_per_month": 48.63,
+   "trades_per_month": 48.22,
    "annualized_return_pct": null,
    "trades": 4,
    "wins": 4,
@@ -2346,8 +2346,8 @@
    "kind": "trend",
    "disabled": null,
    "model": null,
-   "equity": 99.08,
-   "return_pct": -0.92,
+   "equity": 98.89,
+   "return_pct": -1.11,
    "cash": 60.01,
    "trades_per_month": 0.0,
    "annualized_return_pct": null,
@@ -2362,15 +2362,15 @@
     {
      "coin": "BTC/USD",
      "entry": 48028.51,
-     "price": 47079.67,
-     "pnl_usd": -0.46,
+     "price": 46913.163,
+     "pnl_usd": -0.53,
      "opened": "2026-12-23T00:00:13Z"
     },
     {
      "coin": "SOL/USD",
      "entry": 60.4,
-     "price": 59.235,
-     "pnl_usd": -0.45,
+     "price": 58.855,
+     "pnl_usd": -0.58,
      "opened": "2026-12-23T00:01:53Z"
     }
    ],
@@ -3953,7 +3953,7 @@
   "set_up_at": "2026-12-21T08:44:07Z",
   "started_at": "2026-12-21T09:00:25Z",
   "clock_running": true,
-  "days_running": 2.5,
+  "days_running": 2.52,
   "waiting_for": [],
   "portfolios": [
    {
