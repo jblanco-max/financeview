@@ -58,6 +58,42 @@
         }
       ],
       "entryFees": 3.68
+    },
+    {
+      "id": "ef5f35995a",
+      "bot": "Trend bot",
+      "symbol": "BTC",
+      "side": "long",
+      "size": 0.03070798,
+      "entry": 47779.5,
+      "exit": null,
+      "fees": 3.68,
+      "openedAt": "2026-12-23T00:10:27Z",
+      "closedAt": null,
+      "status": "open",
+      "reason": "Closed at $47,973.40, crossing above its 20-day average of $46,626.37.",
+      "exitReason": "",
+      "originalSize": 0.03070798,
+      "entryOrderId": "trend-BTCUSD-buy-6aa3858b3f0b",
+      "exits": []
+    },
+    {
+      "id": "5371c9252b",
+      "bot": "Trend bot",
+      "symbol": "SOL",
+      "side": "long",
+      "size": 24.322417675,
+      "entry": 60.313117155,
+      "exit": null,
+      "fees": 3.68,
+      "openedAt": "2026-12-23T00:10:28Z",
+      "closedAt": null,
+      "status": "open",
+      "reason": "Closed at $60.34, crossing above its 20-day average of $58.56.",
+      "exitReason": "",
+      "originalSize": 24.322417675,
+      "entryOrderId": "trend-SOLUSD-buy-8ccef97fe8c9",
+      "exits": []
     }
   ]
 }
