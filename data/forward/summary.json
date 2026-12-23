@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-23T00:00:13Z",
+ "updated": "2026-12-23T00:30:18Z",
  "set_up_at": "2026-12-21T08:44:05Z",
  "started_at": "2026-12-21T09:00:25Z",
  "clock_running": true,
  "waiting_for": [],
  "partial": false,
- "days_running": 1.62,
+ "days_running": 1.65,
  "target_days": [
   60,
   90
@@ -37,7 +37,7 @@
    "equity": 1002.5,
    "return_pct": 0.25,
    "cash": 1002.5,
-   "trades_per_month": 37.47,
+   "trades_per_month": 36.99,
    "annualized_return_pct": null,
    "trades": 2,
    "wins": 2,
@@ -268,9 +268,9 @@
    "kind": "trend",
    "disabled": null,
    "model": null,
-   "equity": 999.3,
-   "return_pct": -0.07,
-   "cash": 800.0,
+   "equity": 994.8,
+   "return_pct": -0.52,
+   "cash": 600.11,
    "trades_per_month": 0.0,
    "annualized_return_pct": null,
    "trades": 0,
@@ -284,9 +284,16 @@
     {
      "coin": "BTC/USD",
      "entry": 48028.51,
-     "price": 48028.51,
-     "pnl_usd": -0.7,
+     "price": 47541.172,
+     "pnl_usd": -2.72,
      "opened": "2026-12-23T00:00:13Z"
+    },
+    {
+     "coin": "SOL/USD",
+     "entry": 60.4,
+     "price": 59.86,
+     "pnl_usd": -2.48,
+     "opened": "2026-12-23T00:01:53Z"
     }
    ],
    "refused": {
@@ -1382,7 +1389,7 @@
    "equity": 100.25,
    "return_pct": 0.25,
    "cash": 100.25,
-   "trades_per_month": 37.47,
+   "trades_per_month": 36.99,
    "annualized_return_pct": null,
    "trades": 2,
    "wins": 2,
@@ -1613,9 +1620,9 @@
    "kind": "trend",
    "disabled": null,
    "model": null,
-   "equity": 99.93,
-   "return_pct": -0.07,
-   "cash": 80.0,
+   "equity": 99.48,
+   "return_pct": -0.52,
+   "cash": 60.01,
    "trades_per_month": 0.0,
    "annualized_return_pct": null,
    "trades": 0,
@@ -1629,9 +1636,16 @@
     {
      "coin": "BTC/USD",
      "entry": 48028.51,
-     "price": 48028.51,
-     "pnl_usd": -0.07,
+     "price": 47541.172,
+     "pnl_usd": -0.27,
      "opened": "2026-12-23T00:00:13Z"
+    },
+    {
+     "coin": "SOL/USD",
+     "entry": 60.4,
+     "price": 59.86,
+     "pnl_usd": -0.25,
+     "opened": "2026-12-23T00:01:53Z"
     }
    ],
    "refused": {
@@ -2739,7 +2753,7 @@
   "set_up_at": "2026-12-21T08:44:07Z",
   "started_at": "2026-12-21T09:00:25Z",
   "clock_running": true,
-  "days_running": 1.62,
+  "days_running": 1.65,
   "waiting_for": [],
   "portfolios": [
    {
