@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-23T19:35:30Z",
+ "updated": "2026-12-23T20:05:55Z",
  "set_up_at": "2026-12-21T08:44:05Z",
  "started_at": "2026-12-21T09:00:25Z",
  "clock_running": true,
  "waiting_for": [],
  "partial": false,
- "days_running": 2.44,
+ "days_running": 2.46,
  "target_days": [
   60,
   90
@@ -34,10 +34,10 @@
    "kind": "swing",
    "disabled": null,
    "model": null,
-   "equity": 1008.21,
-   "return_pct": 0.82,
+   "equity": 1008.29,
+   "return_pct": 0.83,
    "cash": 804.64,
-   "trades_per_month": 37.41,
+   "trades_per_month": 37.09,
    "annualized_return_pct": null,
    "trades": 3,
    "wins": 3,
@@ -50,8 +50,8 @@
     {
      "coin": "ETH/USD",
      "entry": 1487.19,
-     "price": 1515.264,
-     "pnl_usd": 3.07,
+     "price": 1515.85,
+     "pnl_usd": 3.15,
      "opened": "2026-12-23T14:35:13Z"
     }
    ],
@@ -307,6 +307,10 @@
     [
      1798052400,
      1007.68
+    ],
+    [
+     1798056000,
+     1007.89
     ]
    ],
    "recent_trades": [
@@ -375,8 +379,8 @@
    "kind": "trend",
    "disabled": null,
    "model": null,
-   "equity": 991.98,
-   "return_pct": -0.8,
+   "equity": 991.68,
+   "return_pct": -0.83,
    "cash": 600.11,
    "trades_per_month": 0.0,
    "annualized_return_pct": null,
@@ -391,15 +395,15 @@
     {
      "coin": "BTC/USD",
      "entry": 48028.51,
-     "price": 47049.13,
-     "pnl_usd": -4.76,
+     "price": 47123.483,
+     "pnl_usd": -4.45,
      "opened": "2026-12-23T00:00:13Z"
     },
     {
      "coin": "SOL/USD",
      "entry": 60.4,
-     "price": 59.623,
-     "pnl_usd": -3.26,
+     "price": 59.4409,
+     "pnl_usd": -3.86,
      "opened": "2026-12-23T00:01:53Z"
     }
    ],
@@ -642,6 +646,10 @@
     [
      1798052400,
      991.11
+    ],
+    [
+     1798056000,
+     992.04
     ]
    ],
    "recent_trades": []
@@ -1270,6 +1278,10 @@
     ],
     [
      1798052400,
+     1000.0
+    ],
+    [
+     1798056000,
      1000.0
     ]
    ],
@@ -1905,6 +1917,10 @@
     [
      1798052400,
      1000.0
+    ],
+    [
+     1798056000,
+     1000.0
     ]
    ],
    "recent_trades": []
@@ -1915,10 +1931,10 @@
    "kind": "swing",
    "disabled": null,
    "model": null,
-   "equity": 100.82,
-   "return_pct": 0.82,
+   "equity": 100.83,
+   "return_pct": 0.83,
    "cash": 80.46,
-   "trades_per_month": 37.41,
+   "trades_per_month": 37.09,
    "annualized_return_pct": null,
    "trades": 3,
    "wins": 3,
@@ -1931,7 +1947,7 @@
     {
      "coin": "ETH/USD",
      "entry": 1487.19,
-     "price": 1515.264,
+     "price": 1515.85,
      "pnl_usd": 0.31,
      "opened": "2026-12-23T14:35:13Z"
     }
@@ -2188,6 +2204,10 @@
     [
      1798052400,
      100.77
+    ],
+    [
+     1798056000,
+     100.79
     ]
    ],
    "recent_trades": [
@@ -2256,8 +2276,8 @@
    "kind": "trend",
    "disabled": null,
    "model": null,
-   "equity": 99.2,
-   "return_pct": -0.8,
+   "equity": 99.17,
+   "return_pct": -0.83,
    "cash": 60.01,
    "trades_per_month": 0.0,
    "annualized_return_pct": null,
@@ -2272,15 +2292,15 @@
     {
      "coin": "BTC/USD",
      "entry": 48028.51,
-     "price": 47049.13,
-     "pnl_usd": -0.48,
+     "price": 47123.483,
+     "pnl_usd": -0.45,
      "opened": "2026-12-23T00:00:13Z"
     },
     {
      "coin": "SOL/USD",
      "entry": 60.4,
-     "price": 59.623,
-     "pnl_usd": -0.33,
+     "price": 59.4409,
+     "pnl_usd": -0.39,
      "opened": "2026-12-23T00:01:53Z"
     }
    ],
@@ -2523,6 +2543,10 @@
     [
      1798052400,
      99.11
+    ],
+    [
+     1798056000,
+     99.2
     ]
    ],
    "recent_trades": []
@@ -3151,6 +3175,10 @@
     ],
     [
      1798052400,
+     100.0
+    ],
+    [
+     1798056000,
      100.0
     ]
    ],
@@ -3786,6 +3814,10 @@
     [
      1798052400,
      100.0
+    ],
+    [
+     1798056000,
+     100.0
     ]
    ],
    "recent_trades": []
@@ -3811,7 +3843,7 @@
   "set_up_at": "2026-12-21T08:44:07Z",
   "started_at": "2026-12-21T09:00:25Z",
   "clock_running": true,
-  "days_running": 2.44,
+  "days_running": 2.46,
   "waiting_for": [],
   "portfolios": [
    {
@@ -4068,6 +4100,10 @@
      [
       1798052400,
       1000.0
+     ],
+     [
+      1798056000,
+      1000.0
      ]
     ],
     "recent_trades": []
@@ -4318,6 +4354,10 @@
      ],
      [
       1798052400,
+      1000.0
+     ],
+     [
+      1798056000,
       1000.0
      ]
     ],
@@ -4577,6 +4617,10 @@
      [
       1798052400,
       100.0
+     ],
+     [
+      1798056000,
+      100.0
      ]
     ],
     "recent_trades": []
@@ -4827,6 +4871,10 @@
      ],
      [
       1798052400,
+      100.0
+     ],
+     [
+      1798056000,
       100.0
      ]
     ],
