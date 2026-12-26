@@ -150,6 +150,24 @@
         }
       ],
       "entryFees": 3.68
+    },
+    {
+      "id": "43b69d70c9",
+      "bot": "Swing bot",
+      "symbol": "SOL",
+      "side": "long",
+      "size": 24.270545410999997,
+      "entry": 60.45,
+      "exit": null,
+      "fees": 3.68,
+      "openedAt": "2026-12-26T03:13:39Z",
+      "closedAt": null,
+      "status": "open",
+      "reason": "Dropped to $60.39, 1.7% below its 24-hour average of $61.42; buying the dip.",
+      "exitReason": "",
+      "originalSize": 24.270545410999997,
+      "entryOrderId": "swing-SOLUSD-buy-65f02c3341cf",
+      "exits": []
     }
   ]
 }
