@@ -242,18 +242,28 @@
       "bot": "Swing bot",
       "symbol": "BTC",
       "side": "long",
-      "size": 0.030248169000000002,
+      "size": 0.030248169,
       "entry": 48510.4,
-      "exit": null,
-      "fees": 3.68,
+      "exit": 48811.92,
+      "fees": 7.38,
       "openedAt": "2026-12-28T03:17:26Z",
-      "closedAt": null,
-      "status": "open",
+      "closedAt": "2026-12-28T21:22:00Z",
+      "status": "closed",
       "reason": "Dropped to $48,479.54, 2.2% below its 24-hour average of $49,567.18; buying the dip.",
-      "exitReason": "",
+      "exitReason": "Bounced back to $48,830.80, at its 24-hour average of $48,571.13 and 0.7% above the buy price.",
       "originalSize": 0.030248169000000002,
       "entryOrderId": "swing-BTCUSD-buy-a8446fcae956",
-      "exits": []
+      "exits": [
+        {
+          "qty": 0.030248169,
+          "price": 48811.92,
+          "fees": 3.7,
+          "at": "2026-12-28T21:22:00Z",
+          "orderId": "swing-BTCUSD-sell-e73053e78d89",
+          "reason": "Bounced back to $48,830.80, at its 24-hour average of $48,571.13 and 0.7% above the buy price."
+        }
+      ],
+      "entryFees": 3.68
     },
     {
       "id": "1c539d10bb",
