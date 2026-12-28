@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-28T20:18:56Z",
+ "updated": "2026-12-28T20:49:04Z",
  "set_up_at": "2026-12-21T08:44:05Z",
  "started_at": "2026-12-21T09:00:25Z",
  "clock_running": true,
  "waiting_for": [],
  "partial": false,
- "days_running": 7.47,
+ "days_running": 7.49,
  "target_days": [
   60,
   90
@@ -34,10 +34,10 @@
    "kind": "swing",
    "disabled": null,
    "model": null,
-   "equity": 1001.02,
-   "return_pct": 0.1,
+   "equity": 1000.47,
+   "return_pct": 0.05,
    "cash": 599.54,
-   "trades_per_month": 32.59,
+   "trades_per_month": 32.5,
    "annualized_return_pct": null,
    "trades": 8,
    "wins": 7,
@@ -50,15 +50,15 @@
     {
      "coin": "BTC/USD",
      "entry": 48479.54,
-     "price": 48663.13,
-     "pnl_usd": 0.06,
+     "price": 48567.935,
+     "pnl_usd": -0.34,
      "opened": "2026-12-28T03:17:24Z"
     },
     {
      "coin": "ETH/USD",
      "entry": 1559.53,
-     "price": 1551.78,
-     "pnl_usd": -1.7,
+     "price": 1550.6,
+     "pnl_usd": -1.85,
      "opened": "2026-12-28T03:34:02Z"
     }
    ],
@@ -877,8 +877,8 @@
    "kind": "trend",
    "disabled": null,
    "model": null,
-   "equity": 998.1,
-   "return_pct": -0.19,
+   "equity": 996.85,
+   "return_pct": -0.32,
    "cash": 600.11,
    "trades_per_month": 0.0,
    "annualized_return_pct": null,
@@ -893,15 +893,15 @@
     {
      "coin": "BTC/USD",
      "entry": 48028.51,
-     "price": 48663.13,
-     "pnl_usd": 1.93,
+     "price": 48567.935,
+     "pnl_usd": 1.54,
      "opened": "2026-12-23T00:00:13Z"
     },
     {
      "coin": "SOL/USD",
      "entry": 60.4,
-     "price": 59.4495,
-     "pnl_usd": -3.83,
+     "price": 59.19,
+     "pnl_usd": -4.69,
      "opened": "2026-12-23T00:01:53Z"
     }
    ],
@@ -1573,10 +1573,10 @@
    "open": [],
    "refused": {
     "count": 66,
-    "resolved": 38,
+    "resolved": 47,
     "would_have_lost": 1,
-    "would_have_won": 37,
-    "avg_net_pct": 0.428,
+    "would_have_won": 46,
+    "avg_net_pct": 0.482,
     "recent": [
      {
       "id": "406e7f4cf7f8",
@@ -1717,7 +1717,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.9419,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 8.23,
+       "mfe_pct": 1.652,
+       "mae_pct": -0.054
+      }
      },
      {
       "id": "5f7457d40b12",
@@ -1784,7 +1791,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.7577,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 7.38,
+       "mfe_pct": 1.466,
+       "mae_pct": -0.111
+      }
      },
      {
       "id": "6d79009e98e4",
@@ -1851,7 +1865,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.3086,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 6.27,
+       "mfe_pct": 1.014,
+       "mae_pct": -0.556
+      }
      },
      {
       "id": "dcf09a62c09b",
@@ -1881,7 +1902,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.4542,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 5.42,
+       "mfe_pct": 1.161,
+       "mae_pct": -0.412
+      }
      },
      {
       "id": "91be621d3a73",
@@ -1911,17 +1939,24 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.4499,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 4.41,
+       "mfe_pct": 1.156,
+       "mae_pct": -0.416
+      }
      }
     ]
    },
    "by_condition": {},
-   "calibration_points": 38,
+   "calibration_points": 47,
    "calibration": [
     {
      "predicted": 0.5,
-     "actual": 0.974,
-     "n": 38
+     "actual": 0.979,
+     "n": 47
     }
    ],
    "curve": [
@@ -2581,10 +2616,10 @@
    "open": [],
    "refused": {
     "count": 66,
-    "resolved": 38,
+    "resolved": 47,
     "would_have_lost": 1,
-    "would_have_won": 37,
-    "avg_net_pct": 0.428,
+    "would_have_won": 46,
+    "avg_net_pct": 0.482,
     "recent": [
      {
       "id": "20158afee111",
@@ -2725,7 +2760,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.9419,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 8.23,
+       "mfe_pct": 1.652,
+       "mae_pct": -0.054
+      }
      },
      {
       "id": "5947acc771ff",
@@ -2792,7 +2834,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.7577,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 7.38,
+       "mfe_pct": 1.466,
+       "mae_pct": -0.111
+      }
      },
      {
       "id": "f4222c144814",
@@ -2859,7 +2908,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.3086,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 6.27,
+       "mfe_pct": 1.014,
+       "mae_pct": -0.556
+      }
      },
      {
       "id": "be2876454adc",
@@ -2889,7 +2945,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.4542,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 5.42,
+       "mfe_pct": 1.161,
+       "mae_pct": -0.412
+      }
      },
      {
       "id": "2fddd8cbd2aa",
@@ -2919,12 +2982,19 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.4499,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 4.41,
+       "mfe_pct": 1.156,
+       "mae_pct": -0.416
+      }
      }
     ]
    },
    "by_condition": {},
-   "calibration_points": 38,
+   "calibration_points": 47,
    "calibration": [
     {
      "predicted": 0.3,
@@ -2933,8 +3003,8 @@
     },
     {
      "predicted": 0.5,
-     "actual": 0.967,
-     "n": 30
+     "actual": 0.974,
+     "n": 39
     },
     {
      "predicted": 0.7,
@@ -3580,10 +3650,10 @@
    "kind": "swing",
    "disabled": null,
    "model": null,
-   "equity": 100.1,
-   "return_pct": 0.1,
+   "equity": 100.05,
+   "return_pct": 0.05,
    "cash": 59.95,
-   "trades_per_month": 32.59,
+   "trades_per_month": 32.5,
    "annualized_return_pct": null,
    "trades": 8,
    "wins": 7,
@@ -3596,15 +3666,15 @@
     {
      "coin": "BTC/USD",
      "entry": 48479.54,
-     "price": 48663.13,
-     "pnl_usd": 0.01,
+     "price": 48567.935,
+     "pnl_usd": -0.03,
      "opened": "2026-12-28T03:17:24Z"
     },
     {
      "coin": "ETH/USD",
      "entry": 1559.53,
-     "price": 1551.78,
-     "pnl_usd": -0.17,
+     "price": 1550.6,
+     "pnl_usd": -0.19,
      "opened": "2026-12-28T03:34:02Z"
     }
    ],
@@ -4423,8 +4493,8 @@
    "kind": "trend",
    "disabled": null,
    "model": null,
-   "equity": 99.81,
-   "return_pct": -0.19,
+   "equity": 99.68,
+   "return_pct": -0.32,
    "cash": 60.01,
    "trades_per_month": 0.0,
    "annualized_return_pct": null,
@@ -4439,15 +4509,15 @@
     {
      "coin": "BTC/USD",
      "entry": 48028.51,
-     "price": 48663.13,
-     "pnl_usd": 0.19,
+     "price": 48567.935,
+     "pnl_usd": 0.15,
      "opened": "2026-12-23T00:00:13Z"
     },
     {
      "coin": "SOL/USD",
      "entry": 60.4,
-     "price": 59.4495,
-     "pnl_usd": -0.38,
+     "price": 59.19,
+     "pnl_usd": -0.47,
      "opened": "2026-12-23T00:01:53Z"
     }
    ],
@@ -5119,10 +5189,10 @@
    "open": [],
    "refused": {
     "count": 66,
-    "resolved": 38,
+    "resolved": 47,
     "would_have_lost": 1,
-    "would_have_won": 37,
-    "avg_net_pct": 0.428,
+    "would_have_won": 46,
+    "avg_net_pct": 0.482,
     "recent": [
      {
       "id": "d9b27b98255c",
@@ -5263,7 +5333,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.9419,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 8.23,
+       "mfe_pct": 1.652,
+       "mae_pct": -0.054
+      }
      },
      {
       "id": "cf9c11c4442d",
@@ -5330,7 +5407,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.7577,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 7.38,
+       "mfe_pct": 1.466,
+       "mae_pct": -0.111
+      }
      },
      {
       "id": "eb94f2c62cba",
@@ -5397,7 +5481,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.3086,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 6.27,
+       "mfe_pct": 1.014,
+       "mae_pct": -0.556
+      }
      },
      {
       "id": "2b5bfd88fd6f",
@@ -5427,7 +5518,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.4542,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 5.42,
+       "mfe_pct": 1.161,
+       "mae_pct": -0.412
+      }
      },
      {
       "id": "9bfbde5882d5",
@@ -5457,17 +5555,24 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.4499,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 4.41,
+       "mfe_pct": 1.156,
+       "mae_pct": -0.416
+      }
      }
     ]
    },
    "by_condition": {},
-   "calibration_points": 38,
+   "calibration_points": 47,
    "calibration": [
     {
      "predicted": 0.5,
-     "actual": 0.974,
-     "n": 38
+     "actual": 0.979,
+     "n": 47
     }
    ],
    "curve": [
@@ -6127,10 +6232,10 @@
    "open": [],
    "refused": {
     "count": 66,
-    "resolved": 38,
+    "resolved": 47,
     "would_have_lost": 1,
-    "would_have_won": 37,
-    "avg_net_pct": 0.428,
+    "would_have_won": 46,
+    "avg_net_pct": 0.482,
     "recent": [
      {
       "id": "d1d17b4f263a",
@@ -6271,7 +6376,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.9419,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 8.23,
+       "mfe_pct": 1.652,
+       "mae_pct": -0.054
+      }
      },
      {
       "id": "2384f1f8302e",
@@ -6338,7 +6450,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.7577,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 7.38,
+       "mfe_pct": 1.466,
+       "mae_pct": -0.111
+      }
      },
      {
       "id": "b57b9afccfb7",
@@ -6405,7 +6524,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.3086,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 6.27,
+       "mfe_pct": 1.014,
+       "mae_pct": -0.556
+      }
      },
      {
       "id": "6e93ab96790d",
@@ -6435,7 +6561,14 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.4542,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 5.42,
+       "mfe_pct": 1.161,
+       "mae_pct": -0.412
+      }
      },
      {
       "id": "0679a17dce95",
@@ -6465,12 +6598,19 @@
        "is_eth": 1.0,
        "is_sol": 0.0
       },
-      "outcome": null
+      "outcome": {
+       "net_pct": 0.4499,
+       "exit_reason": "bounce",
+       "closed": "2026-12-28T20:24:58Z",
+       "hours": 4.41,
+       "mfe_pct": 1.156,
+       "mae_pct": -0.416
+      }
      }
     ]
    },
    "by_condition": {},
-   "calibration_points": 38,
+   "calibration_points": 47,
    "calibration": [
     {
      "predicted": 0.3,
@@ -6479,8 +6619,8 @@
     },
     {
      "predicted": 0.5,
-     "actual": 0.967,
-     "n": 30
+     "actual": 0.974,
+     "n": 39
     },
     {
      "predicted": 0.7,
@@ -7141,7 +7281,7 @@
   "set_up_at": "2026-12-21T08:44:07Z",
   "started_at": "2026-12-21T09:00:25Z",
   "clock_running": true,
-  "days_running": 7.47,
+  "days_running": 7.49,
   "waiting_for": [],
   "portfolios": [
    {
