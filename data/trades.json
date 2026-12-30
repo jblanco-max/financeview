@@ -363,18 +363,28 @@
       "bot": "Swing bot",
       "symbol": "SOL",
       "side": "long",
-      "size": 2.529321704000001,
+      "size": 2.529321704,
       "entry": 58.7813,
-      "exit": null,
-      "fees": 0.37,
+      "exit": 59.5222,
+      "fees": 0.75,
       "openedAt": "2026-12-29T19:50:09Z",
-      "closedAt": null,
-      "status": "open",
+      "closedAt": "2026-12-30T01:44:59Z",
+      "status": "closed",
       "reason": "Dropped to $58.72, 1.5% below its 24-hour average of $59.62; buying the dip.",
-      "exitReason": "",
+      "exitReason": "Bounced back to $59.75, at its 24-hour average of $59.56 and 1.6% above the buy price.",
       "originalSize": 2.529321704000001,
       "entryOrderId": "swing-SOLUSD-buy-933225f53b71",
-      "exits": []
+      "exits": [
+        {
+          "qty": 2.529321704,
+          "price": 59.5222,
+          "fees": 0.38,
+          "at": "2026-12-30T01:44:59Z",
+          "orderId": "swing-SOLUSD-sell-b86688ab7f4e",
+          "reason": "Bounced back to $59.75, at its 24-hour average of $59.56 and 1.6% above the buy price."
+        }
+      ],
+      "entryFees": 0.37
     }
   ]
 }
