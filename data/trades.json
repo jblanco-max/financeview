@@ -64,18 +64,29 @@
       "bot": "Trend bot",
       "symbol": "BTC",
       "side": "long",
-      "size": 0.03070798,
+      "size": 0.030707979,
       "entry": 47779.5,
-      "exit": null,
-      "fees": 3.68,
+      "exit": 49705.369299488,
+      "fees": 7.5,
       "openedAt": "2026-12-23T00:10:27Z",
-      "closedAt": null,
-      "status": "open",
+      "closedAt": "2026-12-30T22:12:35Z",
+      "status": "closed",
       "reason": "Closed at $47,973.40, crossing above its 20-day average of $46,626.37.",
-      "exitReason": "",
+      "exitReason": "Rose to $49,785.30, 4.2% above the $47,779.50 buy price; taking profit.",
       "originalSize": 0.03070798,
       "entryOrderId": "trend-BTCUSD-buy-6aa3858b3f0b",
-      "exits": []
+      "exits": [
+        {
+          "qty": 0.030707979,
+          "price": 49705.369299488,
+          "fees": 3.82,
+          "at": "2026-12-30T22:12:35Z",
+          "orderId": "trend-BTCUSD-sell-f0c2ad108552",
+          "reason": "Rose to $49,785.30, 4.2% above the $47,779.50 buy price; taking profit."
+        }
+      ],
+      "entryFees": 3.68,
+      "dustLeft": 9.999999994736442e-10
     },
     {
       "id": "5371c9252b",
