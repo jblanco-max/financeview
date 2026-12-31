@@ -482,6 +482,24 @@
       "originalSize": 0.029703092,
       "entryOrderId": "swing-BTCUSD-buy-bbebe5dedf43",
       "exits": []
+    },
+    {
+      "id": "d4685c1432",
+      "bot": "Swing bot",
+      "symbol": "ETH",
+      "side": "long",
+      "size": 0.9267370970000001,
+      "entry": 1582.51,
+      "exit": null,
+      "fees": 3.68,
+      "openedAt": "2026-12-31T16:31:01Z",
+      "closedAt": null,
+      "status": "open",
+      "reason": "Dropped to $1,582.76, 2.0% below its 24-hour average of $1,614.35; buying the dip.",
+      "exitReason": "",
+      "originalSize": 0.9267370970000001,
+      "entryOrderId": "swing-ETHUSD-buy-29bf8a0ce68b",
+      "exits": []
     }
   ]
 }
