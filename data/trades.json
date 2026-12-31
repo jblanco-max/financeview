@@ -464,6 +464,24 @@
       "originalSize": 24.636588703999998,
       "entryOrderId": "swing-SOLUSD-buy-8a88a85064ef",
       "exits": []
+    },
+    {
+      "id": "f53206e36d",
+      "bot": "Swing bot",
+      "symbol": "BTC",
+      "side": "long",
+      "size": 0.029703092,
+      "entry": 49402.23,
+      "exit": null,
+      "fees": 3.68,
+      "openedAt": "2026-12-31T16:07:51Z",
+      "closedAt": null,
+      "status": "open",
+      "reason": "Dropped to $49,364.02, 1.6% below its 24-hour average of $50,156.65; buying the dip.",
+      "exitReason": "",
+      "originalSize": 0.029703092,
+      "entryOrderId": "swing-BTCUSD-buy-bbebe5dedf43",
+      "exits": []
     }
   ]
 }
