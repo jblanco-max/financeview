@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-31T16:34:31Z",
+ "updated": "2026-12-31T17:04:38Z",
  "set_up_at": "2026-12-21T08:44:05Z",
  "started_at": "2026-12-21T09:00:25Z",
  "clock_running": true,
  "waiting_for": [],
  "partial": false,
- "days_running": 10.32,
+ "days_running": 10.34,
  "target_days": [
   60,
   90
@@ -34,10 +34,10 @@
    "kind": "swing",
    "disabled": null,
    "model": null,
-   "equity": 1008.03,
-   "return_pct": 0.8,
+   "equity": 1007.04,
+   "return_pct": 0.7,
    "cash": 404.95,
-   "trades_per_month": 41.31,
+   "trades_per_month": 41.23,
    "annualized_return_pct": null,
    "trades": 14,
    "wins": 13,
@@ -50,22 +50,22 @@
     {
      "coin": "SOL/USD",
      "entry": 59.43,
-     "price": 59.283,
-     "pnl_usd": -1.2,
+     "price": 59.29,
+     "pnl_usd": -1.18,
      "opened": "2026-12-31T16:07:24Z"
     },
     {
      "coin": "BTC/USD",
      "entry": 49360.0,
-     "price": 49231.84,
-     "pnl_usd": -1.23,
+     "price": 49025.51,
+     "pnl_usd": -2.07,
      "opened": "2026-12-31T16:07:44Z"
     },
     {
      "coin": "ETH/USD",
      "entry": 1582.01,
-     "price": 1585.9,
-     "pnl_usd": -0.21,
+     "price": 1584.6,
+     "pnl_usd": -0.38,
      "opened": "2026-12-31T16:31:10Z"
     }
    ],
@@ -993,6 +993,10 @@
     [
      1798732800,
      1010.67
+    ],
+    [
+     1798736400,
+     1007.4
     ]
    ],
    "recent_trades": [
@@ -1270,8 +1274,8 @@
    "kind": "trend",
    "disabled": null,
    "model": null,
-   "equity": 999.91,
-   "return_pct": -0.01,
+   "equity": 999.08,
+   "return_pct": -0.09,
    "cash": 600.11,
    "trades_per_month": 0.0,
    "annualized_return_pct": null,
@@ -1286,15 +1290,15 @@
     {
      "coin": "BTC/USD",
      "entry": 48028.51,
-     "price": 49231.84,
-     "pnl_usd": 4.29,
+     "price": 49025.51,
+     "pnl_usd": 3.44,
      "opened": "2026-12-23T00:00:13Z"
     },
     {
      "coin": "SOL/USD",
      "entry": 60.4,
-     "price": 59.283,
-     "pnl_usd": -4.38,
+     "price": 59.29,
+     "pnl_usd": -4.36,
      "opened": "2026-12-23T00:01:53Z"
     }
    ],
@@ -2209,6 +2213,10 @@
     [
      1798732800,
      1005.97
+    ],
+    [
+     1798736400,
+     999.35
     ]
    ],
    "recent_trades": []
@@ -2237,86 +2245,12 @@
    "fees_saved_vs_original_usd": 14.16,
    "open": [],
    "refused": {
-    "count": 80,
+    "count": 82,
     "resolved": 77,
     "would_have_lost": 2,
     "would_have_won": 75,
     "avg_net_pct": 0.479,
     "recent": [
-     {
-      "id": "d6814dbfed84",
-      "t": "2026-12-29T19:22:19Z",
-      "coin": "BTC/USD",
-      "mid": 47761.4,
-      "p": 0.5136524721213238,
-      "edge": -0.010385614567845258,
-      "reason": "expected edge under the minimum after costs",
-      "condition": "downtrend, calm",
-      "features": {
-       "dip_pct": 1.6460760284151479,
-       "ret_1h": -0.00187234168792072,
-       "ret_4h": -0.00857792247935274,
-       "ret_24h": -0.010427579073294835,
-       "ret_72h": -0.03395115373029167,
-       "vol24": 0.0033561048158459628,
-       "vol_ratio": 0.46746243461104425,
-       "d_sma20": 0.03765741051610849,
-       "d_sma50": -0.11023796934079322,
-       "d_sma200": -0.28253124462121193,
-       "uptrend": 0.0,
-       "drawdown_30d": -0.21751489545316194,
-       "hour": 19.0,
-       "weekday": 1.0,
-       "is_btc": 1.0,
-       "is_eth": 0.0,
-       "is_sol": 0.0
-      },
-      "outcome": {
-       "net_pct": 0.4671,
-       "exit_reason": "bounce",
-       "closed": "2026-12-30T05:07:54Z",
-       "hours": 9.76,
-       "mfe_pct": 1.207,
-       "mae_pct": -0.129
-      }
-     },
-     {
-      "id": "269ad298243b",
-      "t": "2026-12-29T19:50:05Z",
-      "coin": "SOL/USD",
-      "mid": 58.7178,
-      "p": 0.5136524721213238,
-      "edge": -0.010586340715551526,
-      "reason": "expected edge under the minimum after costs",
-      "condition": "downtrend, calm",
-      "features": {
-       "dip_pct": 1.5178998000314337,
-       "ret_1h": 0.0016346650630574278,
-       "ret_4h": -0.009929173015421178,
-       "ret_24h": 0.0029088256994327377,
-       "ret_72h": -0.020054656853402575,
-       "vol24": 0.00415900940667103,
-       "vol_ratio": 0.5566809542572564,
-       "d_sma20": 0.026483864954078395,
-       "d_sma50": -0.09096066087409649,
-       "d_sma200": -0.2926000581560523,
-       "uptrend": 0.0,
-       "drawdown_30d": -0.19931753092437998,
-       "hour": 19.0,
-       "weekday": 1.0,
-       "is_btc": 0.0,
-       "is_eth": 0.0,
-       "is_sol": 1.0
-      },
-      "outcome": {
-       "net_pct": 1.0444,
-       "exit_reason": "bounce",
-       "closed": "2026-12-30T01:44:47Z",
-       "hours": 5.91,
-       "mfe_pct": 1.755,
-       "mae_pct": 0.0
-      }
-     },
      {
       "id": "b648b7994d19",
       "t": "2026-12-29T20:00:08Z",
@@ -2585,6 +2519,66 @@
        "uptrend": 0.0,
        "drawdown_30d": -0.047623983462948605,
        "hour": 16.0,
+       "weekday": 3.0,
+       "is_btc": 0.0,
+       "is_eth": 1.0,
+       "is_sol": 0.0
+      },
+      "outcome": null
+     },
+     {
+      "id": "2f3141a8cb1b",
+      "t": "2026-12-31T17:00:17Z",
+      "coin": "BTC/USD",
+      "mid": 49091.48,
+      "p": 0.5815672421968607,
+      "edge": -0.007527155825140178,
+      "reason": "expected edge under the minimum after costs",
+      "condition": "downtrend, normal volatility",
+      "features": {
+       "dip_pct": 2.1844290487501485,
+       "ret_1h": -0.021473768068595356,
+       "ret_4h": -0.027769764594089086,
+       "ret_24h": 0.015306538697002825,
+       "ret_72h": 0.022320639512978246,
+       "vol24": 0.008210469557233945,
+       "vol_ratio": 1.1484928841286999,
+       "d_sma20": 0.057711143649501695,
+       "d_sma50": -0.07526798552102443,
+       "d_sma200": -0.2665370922974808,
+       "uptrend": 0.0,
+       "drawdown_30d": -0.1831751166538632,
+       "hour": 17.0,
+       "weekday": 3.0,
+       "is_btc": 1.0,
+       "is_eth": 0.0,
+       "is_sol": 0.0
+      },
+      "outcome": null
+     },
+     {
+      "id": "7535edd915af",
+      "t": "2026-12-31T17:00:17Z",
+      "coin": "ETH/USD",
+      "mid": 1585.3,
+      "p": 0.5065056689704217,
+      "edge": -0.008686078265915413,
+      "reason": "expected edge under the minimum after costs",
+      "condition": "downtrend, normal volatility",
+      "features": {
+       "dip_pct": 1.7997811380611917,
+       "ret_1h": -0.01541516606918325,
+       "ret_4h": -0.01961471744014831,
+       "ret_24h": 0.020206810896037597,
+       "ret_72h": 0.04441232827774355,
+       "vol24": 0.007415036971293593,
+       "vol_ratio": 0.9925310022865609,
+       "d_sma20": 0.0590622267638623,
+       "d_sma50": -0.006099335171425024,
+       "d_sma200": -0.21572337436881261,
+       "uptrend": 0.0,
+       "drawdown_30d": -0.047623983462948605,
+       "hour": 17.0,
        "weekday": 3.0,
        "is_btc": 0.0,
        "is_eth": 1.0,
@@ -3503,6 +3497,10 @@
     [
      1798732800,
      1000.0
+    ],
+    [
+     1798736400,
+     1000.0
     ]
    ],
    "recent_trades": []
@@ -3531,86 +3529,12 @@
    "fees_saved_vs_original_usd": 14.16,
    "open": [],
    "refused": {
-    "count": 80,
+    "count": 82,
     "resolved": 77,
     "would_have_lost": 2,
     "would_have_won": 75,
     "avg_net_pct": 0.479,
     "recent": [
-     {
-      "id": "5c2487c16ba4",
-      "t": "2026-12-29T19:22:19Z",
-      "coin": "BTC/USD",
-      "mid": 47761.4,
-      "p": 0.4210106134414673,
-      "edge": -0.011795595622360225,
-      "reason": "expected edge under the minimum after costs",
-      "condition": "downtrend, calm",
-      "features": {
-       "dip_pct": 1.6460760284151479,
-       "ret_1h": -0.00187234168792072,
-       "ret_4h": -0.00857792247935274,
-       "ret_24h": -0.010427579073294835,
-       "ret_72h": -0.03395115373029167,
-       "vol24": 0.0033561048158459628,
-       "vol_ratio": 0.46746243461104425,
-       "d_sma20": 0.03765741051610849,
-       "d_sma50": -0.11023796934079322,
-       "d_sma200": -0.28253124462121193,
-       "uptrend": 0.0,
-       "drawdown_30d": -0.21751489545316194,
-       "hour": 19.0,
-       "weekday": 1.0,
-       "is_btc": 1.0,
-       "is_eth": 0.0,
-       "is_sol": 0.0
-      },
-      "outcome": {
-       "net_pct": 0.4671,
-       "exit_reason": "bounce",
-       "closed": "2026-12-30T05:07:54Z",
-       "hours": 9.76,
-       "mfe_pct": 1.207,
-       "mae_pct": -0.129
-      }
-     },
-     {
-      "id": "72527f225ac2",
-      "t": "2026-12-29T19:50:05Z",
-      "coin": "SOL/USD",
-      "mid": 58.7178,
-      "p": 0.49997419118881226,
-      "edge": -0.0093586695677029,
-      "reason": "expected edge under the minimum after costs",
-      "condition": "downtrend, calm",
-      "features": {
-       "dip_pct": 1.5178998000314337,
-       "ret_1h": 0.0016346650630574278,
-       "ret_4h": -0.009929173015421178,
-       "ret_24h": 0.0029088256994327377,
-       "ret_72h": -0.020054656853402575,
-       "vol24": 0.00415900940667103,
-       "vol_ratio": 0.5566809542572564,
-       "d_sma20": 0.026483864954078395,
-       "d_sma50": -0.09096066087409649,
-       "d_sma200": -0.2926000581560523,
-       "uptrend": 0.0,
-       "drawdown_30d": -0.19931753092437998,
-       "hour": 19.0,
-       "weekday": 1.0,
-       "is_btc": 0.0,
-       "is_eth": 0.0,
-       "is_sol": 1.0
-      },
-      "outcome": {
-       "net_pct": 1.0444,
-       "exit_reason": "bounce",
-       "closed": "2026-12-30T01:44:47Z",
-       "hours": 5.91,
-       "mfe_pct": 1.755,
-       "mae_pct": 0.0
-      }
-     },
      {
       "id": "d696e29c4d7e",
       "t": "2026-12-29T20:00:08Z",
@@ -3879,6 +3803,66 @@
        "uptrend": 0.0,
        "drawdown_30d": -0.047623983462948605,
        "hour": 16.0,
+       "weekday": 3.0,
+       "is_btc": 0.0,
+       "is_eth": 1.0,
+       "is_sol": 0.0
+      },
+      "outcome": null
+     },
+     {
+      "id": "58cd787b2150",
+      "t": "2026-12-31T17:00:17Z",
+      "coin": "BTC/USD",
+      "mid": 49091.48,
+      "p": 0.4832896888256073,
+      "edge": -0.010928853760061486,
+      "reason": "expected edge under the minimum after costs",
+      "condition": "downtrend, normal volatility",
+      "features": {
+       "dip_pct": 2.1844290487501485,
+       "ret_1h": -0.021473768068595356,
+       "ret_4h": -0.027769764594089086,
+       "ret_24h": 0.015306538697002825,
+       "ret_72h": 0.022320639512978246,
+       "vol24": 0.008210469557233945,
+       "vol_ratio": 1.1484928841286999,
+       "d_sma20": 0.057711143649501695,
+       "d_sma50": -0.07526798552102443,
+       "d_sma200": -0.2665370922974808,
+       "uptrend": 0.0,
+       "drawdown_30d": -0.1831751166538632,
+       "hour": 17.0,
+       "weekday": 3.0,
+       "is_btc": 1.0,
+       "is_eth": 0.0,
+       "is_sol": 0.0
+      },
+      "outcome": null
+     },
+     {
+      "id": "c778bcc451ab",
+      "t": "2026-12-31T17:00:17Z",
+      "coin": "ETH/USD",
+      "mid": 1585.3,
+      "p": 0.5394905209541321,
+      "edge": -0.008852696574356335,
+      "reason": "expected edge under the minimum after costs",
+      "condition": "downtrend, normal volatility",
+      "features": {
+       "dip_pct": 1.7997811380611917,
+       "ret_1h": -0.01541516606918325,
+       "ret_4h": -0.01961471744014831,
+       "ret_24h": 0.020206810896037597,
+       "ret_72h": 0.04441232827774355,
+       "vol24": 0.007415036971293593,
+       "vol_ratio": 0.9925310022865609,
+       "d_sma20": 0.0590622267638623,
+       "d_sma50": -0.006099335171425024,
+       "d_sma200": -0.21572337436881261,
+       "uptrend": 0.0,
+       "drawdown_30d": -0.047623983462948605,
+       "hour": 17.0,
        "weekday": 3.0,
        "is_btc": 0.0,
        "is_eth": 1.0,
@@ -4807,6 +4791,10 @@
     [
      1798732800,
      1000.0
+    ],
+    [
+     1798736400,
+     1000.0
     ]
    ],
    "recent_trades": []
@@ -4817,10 +4805,10 @@
    "kind": "swing",
    "disabled": null,
    "model": null,
-   "equity": 100.8,
-   "return_pct": 0.8,
+   "equity": 100.7,
+   "return_pct": 0.7,
    "cash": 40.49,
-   "trades_per_month": 41.31,
+   "trades_per_month": 41.23,
    "annualized_return_pct": null,
    "trades": 14,
    "wins": 13,
@@ -4833,22 +4821,22 @@
     {
      "coin": "SOL/USD",
      "entry": 59.43,
-     "price": 59.283,
+     "price": 59.29,
      "pnl_usd": -0.12,
      "opened": "2026-12-31T16:07:24Z"
     },
     {
      "coin": "BTC/USD",
      "entry": 49360.0,
-     "price": 49231.84,
-     "pnl_usd": -0.12,
+     "price": 49025.51,
+     "pnl_usd": -0.21,
      "opened": "2026-12-31T16:07:44Z"
     },
     {
      "coin": "ETH/USD",
      "entry": 1582.01,
-     "price": 1585.9,
-     "pnl_usd": -0.02,
+     "price": 1584.6,
+     "pnl_usd": -0.04,
      "opened": "2026-12-31T16:31:10Z"
     }
    ],
@@ -5776,6 +5764,10 @@
     [
      1798732800,
      101.07
+    ],
+    [
+     1798736400,
+     100.74
     ]
    ],
    "recent_trades": [
@@ -6053,8 +6045,8 @@
    "kind": "trend",
    "disabled": null,
    "model": null,
-   "equity": 99.99,
-   "return_pct": -0.01,
+   "equity": 99.91,
+   "return_pct": -0.09,
    "cash": 60.01,
    "trades_per_month": 0.0,
    "annualized_return_pct": null,
@@ -6069,14 +6061,14 @@
     {
      "coin": "BTC/USD",
      "entry": 48028.51,
-     "price": 49231.84,
-     "pnl_usd": 0.43,
+     "price": 49025.51,
+     "pnl_usd": 0.34,
      "opened": "2026-12-23T00:00:13Z"
     },
     {
      "coin": "SOL/USD",
      "entry": 60.4,
-     "price": 59.283,
+     "price": 59.29,
      "pnl_usd": -0.44,
      "opened": "2026-12-23T00:01:53Z"
     }
@@ -6992,6 +6984,10 @@
     [
      1798732800,
      100.6
+    ],
+    [
+     1798736400,
+     99.94
     ]
    ],
    "recent_trades": []
@@ -7020,86 +7016,12 @@
    "fees_saved_vs_original_usd": 1.42,
    "open": [],
    "refused": {
-    "count": 80,
+    "count": 82,
     "resolved": 77,
     "would_have_lost": 2,
     "would_have_won": 75,
     "avg_net_pct": 0.479,
     "recent": [
-     {
-      "id": "8c255116dbde",
-      "t": "2026-12-29T19:22:19Z",
-      "coin": "BTC/USD",
-      "mid": 47761.4,
-      "p": 0.5136524721213238,
-      "edge": -0.010385614567845258,
-      "reason": "expected edge under the minimum after costs",
-      "condition": "downtrend, calm",
-      "features": {
-       "dip_pct": 1.6460760284151479,
-       "ret_1h": -0.00187234168792072,
-       "ret_4h": -0.00857792247935274,
-       "ret_24h": -0.010427579073294835,
-       "ret_72h": -0.03395115373029167,
-       "vol24": 0.0033561048158459628,
-       "vol_ratio": 0.46746243461104425,
-       "d_sma20": 0.03765741051610849,
-       "d_sma50": -0.11023796934079322,
-       "d_sma200": -0.28253124462121193,
-       "uptrend": 0.0,
-       "drawdown_30d": -0.21751489545316194,
-       "hour": 19.0,
-       "weekday": 1.0,
-       "is_btc": 1.0,
-       "is_eth": 0.0,
-       "is_sol": 0.0
-      },
-      "outcome": {
-       "net_pct": 0.4671,
-       "exit_reason": "bounce",
-       "closed": "2026-12-30T05:07:54Z",
-       "hours": 9.76,
-       "mfe_pct": 1.207,
-       "mae_pct": -0.129
-      }
-     },
-     {
-      "id": "75d7d3d900f5",
-      "t": "2026-12-29T19:50:05Z",
-      "coin": "SOL/USD",
-      "mid": 58.7178,
-      "p": 0.5136524721213238,
-      "edge": -0.010586340715551526,
-      "reason": "expected edge under the minimum after costs",
-      "condition": "downtrend, calm",
-      "features": {
-       "dip_pct": 1.5178998000314337,
-       "ret_1h": 0.0016346650630574278,
-       "ret_4h": -0.009929173015421178,
-       "ret_24h": 0.0029088256994327377,
-       "ret_72h": -0.020054656853402575,
-       "vol24": 0.00415900940667103,
-       "vol_ratio": 0.5566809542572564,
-       "d_sma20": 0.026483864954078395,
-       "d_sma50": -0.09096066087409649,
-       "d_sma200": -0.2926000581560523,
-       "uptrend": 0.0,
-       "drawdown_30d": -0.19931753092437998,
-       "hour": 19.0,
-       "weekday": 1.0,
-       "is_btc": 0.0,
-       "is_eth": 0.0,
-       "is_sol": 1.0
-      },
-      "outcome": {
-       "net_pct": 1.0444,
-       "exit_reason": "bounce",
-       "closed": "2026-12-30T01:44:47Z",
-       "hours": 5.91,
-       "mfe_pct": 1.755,
-       "mae_pct": 0.0
-      }
-     },
      {
       "id": "a19c4a34c728",
       "t": "2026-12-29T20:00:08Z",
@@ -7368,6 +7290,66 @@
        "uptrend": 0.0,
        "drawdown_30d": -0.047623983462948605,
        "hour": 16.0,
+       "weekday": 3.0,
+       "is_btc": 0.0,
+       "is_eth": 1.0,
+       "is_sol": 0.0
+      },
+      "outcome": null
+     },
+     {
+      "id": "543bb1b690c6",
+      "t": "2026-12-31T17:00:17Z",
+      "coin": "BTC/USD",
+      "mid": 49091.48,
+      "p": 0.5815672421968607,
+      "edge": -0.007527155825140178,
+      "reason": "expected edge under the minimum after costs",
+      "condition": "downtrend, normal volatility",
+      "features": {
+       "dip_pct": 2.1844290487501485,
+       "ret_1h": -0.021473768068595356,
+       "ret_4h": -0.027769764594089086,
+       "ret_24h": 0.015306538697002825,
+       "ret_72h": 0.022320639512978246,
+       "vol24": 0.008210469557233945,
+       "vol_ratio": 1.1484928841286999,
+       "d_sma20": 0.057711143649501695,
+       "d_sma50": -0.07526798552102443,
+       "d_sma200": -0.2665370922974808,
+       "uptrend": 0.0,
+       "drawdown_30d": -0.1831751166538632,
+       "hour": 17.0,
+       "weekday": 3.0,
+       "is_btc": 1.0,
+       "is_eth": 0.0,
+       "is_sol": 0.0
+      },
+      "outcome": null
+     },
+     {
+      "id": "73f443d2b274",
+      "t": "2026-12-31T17:00:17Z",
+      "coin": "ETH/USD",
+      "mid": 1585.3,
+      "p": 0.5065056689704217,
+      "edge": -0.008686078265915413,
+      "reason": "expected edge under the minimum after costs",
+      "condition": "downtrend, normal volatility",
+      "features": {
+       "dip_pct": 1.7997811380611917,
+       "ret_1h": -0.01541516606918325,
+       "ret_4h": -0.01961471744014831,
+       "ret_24h": 0.020206810896037597,
+       "ret_72h": 0.04441232827774355,
+       "vol24": 0.007415036971293593,
+       "vol_ratio": 0.9925310022865609,
+       "d_sma20": 0.0590622267638623,
+       "d_sma50": -0.006099335171425024,
+       "d_sma200": -0.21572337436881261,
+       "uptrend": 0.0,
+       "drawdown_30d": -0.047623983462948605,
+       "hour": 17.0,
        "weekday": 3.0,
        "is_btc": 0.0,
        "is_eth": 1.0,
@@ -8286,6 +8268,10 @@
     [
      1798732800,
      100.0
+    ],
+    [
+     1798736400,
+     100.0
     ]
    ],
    "recent_trades": []
@@ -8314,86 +8300,12 @@
    "fees_saved_vs_original_usd": 1.42,
    "open": [],
    "refused": {
-    "count": 80,
+    "count": 82,
     "resolved": 77,
     "would_have_lost": 2,
     "would_have_won": 75,
     "avg_net_pct": 0.479,
     "recent": [
-     {
-      "id": "8c5ed45bb772",
-      "t": "2026-12-29T19:22:19Z",
-      "coin": "BTC/USD",
-      "mid": 47761.4,
-      "p": 0.4210106134414673,
-      "edge": -0.011795595622360225,
-      "reason": "expected edge under the minimum after costs",
-      "condition": "downtrend, calm",
-      "features": {
-       "dip_pct": 1.6460760284151479,
-       "ret_1h": -0.00187234168792072,
-       "ret_4h": -0.00857792247935274,
-       "ret_24h": -0.010427579073294835,
-       "ret_72h": -0.03395115373029167,
-       "vol24": 0.0033561048158459628,
-       "vol_ratio": 0.46746243461104425,
-       "d_sma20": 0.03765741051610849,
-       "d_sma50": -0.11023796934079322,
-       "d_sma200": -0.28253124462121193,
-       "uptrend": 0.0,
-       "drawdown_30d": -0.21751489545316194,
-       "hour": 19.0,
-       "weekday": 1.0,
-       "is_btc": 1.0,
-       "is_eth": 0.0,
-       "is_sol": 0.0
-      },
-      "outcome": {
-       "net_pct": 0.4671,
-       "exit_reason": "bounce",
-       "closed": "2026-12-30T05:07:54Z",
-       "hours": 9.76,
-       "mfe_pct": 1.207,
-       "mae_pct": -0.129
-      }
-     },
-     {
-      "id": "aa13d6ee0ddf",
-      "t": "2026-12-29T19:50:05Z",
-      "coin": "SOL/USD",
-      "mid": 58.7178,
-      "p": 0.49997419118881226,
-      "edge": -0.0093586695677029,
-      "reason": "expected edge under the minimum after costs",
-      "condition": "downtrend, calm",
-      "features": {
-       "dip_pct": 1.5178998000314337,
-       "ret_1h": 0.0016346650630574278,
-       "ret_4h": -0.009929173015421178,
-       "ret_24h": 0.0029088256994327377,
-       "ret_72h": -0.020054656853402575,
-       "vol24": 0.00415900940667103,
-       "vol_ratio": 0.5566809542572564,
-       "d_sma20": 0.026483864954078395,
-       "d_sma50": -0.09096066087409649,
-       "d_sma200": -0.2926000581560523,
-       "uptrend": 0.0,
-       "drawdown_30d": -0.19931753092437998,
-       "hour": 19.0,
-       "weekday": 1.0,
-       "is_btc": 0.0,
-       "is_eth": 0.0,
-       "is_sol": 1.0
-      },
-      "outcome": {
-       "net_pct": 1.0444,
-       "exit_reason": "bounce",
-       "closed": "2026-12-30T01:44:47Z",
-       "hours": 5.91,
-       "mfe_pct": 1.755,
-       "mae_pct": 0.0
-      }
-     },
      {
       "id": "bcf67ef06b4e",
       "t": "2026-12-29T20:00:08Z",
@@ -8662,6 +8574,66 @@
        "uptrend": 0.0,
        "drawdown_30d": -0.047623983462948605,
        "hour": 16.0,
+       "weekday": 3.0,
+       "is_btc": 0.0,
+       "is_eth": 1.0,
+       "is_sol": 0.0
+      },
+      "outcome": null
+     },
+     {
+      "id": "a3e2d3dc13d9",
+      "t": "2026-12-31T17:00:17Z",
+      "coin": "BTC/USD",
+      "mid": 49091.48,
+      "p": 0.4832896888256073,
+      "edge": -0.010928853760061486,
+      "reason": "expected edge under the minimum after costs",
+      "condition": "downtrend, normal volatility",
+      "features": {
+       "dip_pct": 2.1844290487501485,
+       "ret_1h": -0.021473768068595356,
+       "ret_4h": -0.027769764594089086,
+       "ret_24h": 0.015306538697002825,
+       "ret_72h": 0.022320639512978246,
+       "vol24": 0.008210469557233945,
+       "vol_ratio": 1.1484928841286999,
+       "d_sma20": 0.057711143649501695,
+       "d_sma50": -0.07526798552102443,
+       "d_sma200": -0.2665370922974808,
+       "uptrend": 0.0,
+       "drawdown_30d": -0.1831751166538632,
+       "hour": 17.0,
+       "weekday": 3.0,
+       "is_btc": 1.0,
+       "is_eth": 0.0,
+       "is_sol": 0.0
+      },
+      "outcome": null
+     },
+     {
+      "id": "adb8c73e0f72",
+      "t": "2026-12-31T17:00:17Z",
+      "coin": "ETH/USD",
+      "mid": 1585.3,
+      "p": 0.5394905209541321,
+      "edge": -0.008852696574356335,
+      "reason": "expected edge under the minimum after costs",
+      "condition": "downtrend, normal volatility",
+      "features": {
+       "dip_pct": 1.7997811380611917,
+       "ret_1h": -0.01541516606918325,
+       "ret_4h": -0.01961471744014831,
+       "ret_24h": 0.020206810896037597,
+       "ret_72h": 0.04441232827774355,
+       "vol24": 0.007415036971293593,
+       "vol_ratio": 0.9925310022865609,
+       "d_sma20": 0.0590622267638623,
+       "d_sma50": -0.006099335171425024,
+       "d_sma200": -0.21572337436881261,
+       "uptrend": 0.0,
+       "drawdown_30d": -0.047623983462948605,
+       "hour": 17.0,
        "weekday": 3.0,
        "is_btc": 0.0,
        "is_eth": 1.0,
@@ -9590,6 +9562,10 @@
     [
      1798732800,
      100.0
+    ],
+    [
+     1798736400,
+     100.0
     ]
    ],
    "recent_trades": []
@@ -9615,7 +9591,7 @@
   "set_up_at": "2026-12-21T08:44:07Z",
   "started_at": "2026-12-21T09:00:25Z",
   "clock_running": true,
-  "days_running": 10.32,
+  "days_running": 10.34,
   "waiting_for": [],
   "portfolios": [
    {
@@ -9642,7 +9618,7 @@
      "target_partial": 0
     },
     "working_orders": 0,
-    "refused": 80,
+    "refused": 82,
     "open": 0,
     "curve": [
      [
@@ -10543,6 +10519,10 @@
      ],
      [
       1798732800,
+      1000.0
+     ],
+     [
+      1798736400,
       1000.0
      ]
     ],
@@ -10565,7 +10545,7 @@
     "spread_slippage_usd": 0,
     "orders": null,
     "working_orders": 0,
-    "refused": 80,
+    "refused": 82,
     "open": 0,
     "curve": [
      [
@@ -11466,6 +11446,10 @@
      ],
      [
       1798732800,
+      1000.0
+     ],
+     [
+      1798736400,
       1000.0
      ]
     ],
@@ -11495,7 +11479,7 @@
      "target_partial": 0
     },
     "working_orders": 0,
-    "refused": 80,
+    "refused": 82,
     "open": 0,
     "curve": [
      [
@@ -12396,6 +12380,10 @@
      ],
      [
       1798732800,
+      100.0
+     ],
+     [
+      1798736400,
       100.0
      ]
     ],
@@ -12418,7 +12406,7 @@
     "spread_slippage_usd": 0,
     "orders": null,
     "working_orders": 0,
-    "refused": 80,
+    "refused": 82,
     "open": 0,
     "curve": [
      [
@@ -13319,6 +13307,10 @@
      ],
      [
       1798732800,
+      100.0
+     ],
+     [
+      1798736400,
       100.0
      ]
     ],
