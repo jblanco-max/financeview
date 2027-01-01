@@ -539,6 +539,24 @@
       "originalSize": 0.9307461410000001,
       "entryOrderId": "swing-ETHUSD-buy-1846fb08d652",
       "exits": []
+    },
+    {
+      "id": "335f116275",
+      "bot": "Swing bot",
+      "symbol": "SOL",
+      "side": "long",
+      "size": 24.728789019999997,
+      "entry": 59.318821564,
+      "exit": null,
+      "fees": 3.68,
+      "openedAt": "2027-01-01T21:20:31Z",
+      "closedAt": null,
+      "status": "open",
+      "reason": "Dropped to $59.25, 1.7% below its 24-hour average of $60.28; buying the dip.",
+      "exitReason": "",
+      "originalSize": 24.728789019999997,
+      "entryOrderId": "swing-SOLUSD-buy-ac8fba632a55",
+      "exits": []
     }
   ]
 }
