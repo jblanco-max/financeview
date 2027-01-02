@@ -95,16 +95,26 @@
       "side": "long",
       "size": 24.322417675,
       "entry": 60.313117155,
-      "exit": null,
-      "fees": 3.68,
+      "exit": 57.46818930800001,
+      "fees": 7.19,
       "openedAt": "2026-12-23T00:10:28Z",
-      "closedAt": null,
-      "status": "open",
+      "closedAt": "2027-01-02T00:33:51Z",
+      "status": "closed",
       "reason": "Closed at $60.34, crossing above its 20-day average of $58.56.",
-      "exitReason": "",
+      "exitReason": "Closed at $58.55, below its 20-day average of $58.66.",
       "originalSize": 24.322417675,
       "entryOrderId": "trend-SOLUSD-buy-8ccef97fe8c9",
-      "exits": []
+      "exits": [
+        {
+          "qty": 24.322417675,
+          "price": 57.468189308,
+          "fees": 3.51,
+          "at": "2027-01-02T00:33:51Z",
+          "orderId": "trend-SOLUSD-sell-a5125a51e0f5",
+          "reason": "Closed at $58.55, below its 20-day average of $58.66."
+        }
+      ],
+      "entryFees": 3.68
     },
     {
       "id": "0fc7e9bcee",
